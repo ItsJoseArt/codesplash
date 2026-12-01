@@ -1,0 +1,17 @@
+---
+/** Cabecera estándar de página interna: antetítulo, H1 y descripción. */
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+}
+
+const { eyebrow, title, description } = Astro.props;
+---
+
+<header class="mx-auto max-w-7xl px-4 pb-10 pt-14 sm:px-6 md:pt-20 lg:px-8">
+  {eyebrow && <p class="font-mono text-sm font-medium text-brand">{eyebrow}</p>}
+  <h1 class="mt-3 max-w-4xl">{title}</h1>
+  {description && <p class="mt-5 max-w-[65ch] text-lg leading-relaxed text-secondary">{description}</p>}
+  <slot />
+</header>

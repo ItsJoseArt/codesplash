@@ -1,16 +1,119 @@
 ---
+/** Inicio híbrido (RF-03): propuesta de valor, herramientas, artículos recientes y categorías. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ButtonLink from '../components/ui/ButtonLink.astro';
+import Icon from '../components/ui/Icon.astro';
+import MascotSlot from '../components/ui/MascotSlot.astro';
+import ToolCard from '../components/tools/ToolCard.astro';
+import ArticleGrid from '../components/editorial/ArticleGrid.astro';
+import { categoryList } from '../data/categories';
+import { tools } from '../data/tools';
+import { getPosts } from '../lib/content';
+
+const posts = await getPosts();
+const featured = posts.filter((p) => p.data.featured);
+const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- Hero -->
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto]">
+      <div class="max-w-3xl">
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-active bg-brand-muted px-3 py-1 font-mono text-xs font-medium text-brand"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-brand" aria-hidden="true"></span>
+          Tecnología en español
+        </p>
+        <h1 class="mt-6">
+          Aprende tecnología y resuelve tareas
+          <span class="bg-gradient-to-r from-brand to-brand-secondary bg-clip-text text-transparent">en segundos</span>
+        </h1>
+        <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-secondary">
+          CodeSplash reúne artículos claros sobre programación y tecnología con herramientas digitales gratuitas, rápidas
+          y privadas. Sin registros, sin instalaciones.
+        </p>
+        <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
+          <ButtonLink href="/blog" variant="secondary">Ir al blog</ButtonLink>
+        </div>
+      </div>
+      <!-- Reservado para la mascota "Gota Digital" (Fase 11) -->
+      <div class="hidden lg:block">
+        <div class="scale-150">
+          <MascotSlot icon="code" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Herramientas -->
+  <section aria-labelledby="herramientas" class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="herramientas">Herramientas gratuitas</h2>
+        <p class="mt-2 text-secondary">Funcionan 100 % en tu navegador: tus archivos nunca salen de tu equipo.</p>
+      </div>
+      <a href="/herramientas" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
+        Ver todas <Icon name="arrowRight" class="h-4 w-4" />
+      </a>
+    </div>
+    <ul class="mt-8 grid gap-6 md:grid-cols-3">
+      {
+        tools.map((tool) => (
+          <li>
+            <ToolCard tool={tool} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Artículos -->
+  {
+    highlighted.length > 0 && (
+      <section aria-labelledby="articulos" class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="articulos">Aprende algo nuevo hoy</h2>
+            <p class="mt-2 text-secondary">Guías y artículos prácticos, explicados paso a paso.</p>
+          </div>
+          <a href="/blog" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
+            Ir al blog <Icon name="arrowRight" class="h-4 w-4" />
+          </a>
+        </div>
+        <div class="mt-8">
+          <ArticleGrid posts={highlighted} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Categorías -->
+  <section aria-labelledby="explora" class="border-t border-subtle bg-surface/40">
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <h2 id="explora">Explora por categoría</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          categoryList.map((cat) => (
+            <li>
+              <a
+                href={`/blog/${cat.slug}`}
+                class="group flex h-full items-start gap-4 rounded-2xl border border-subtle bg-surface p-5 transition-[border-color,transform] duration-[250ms] ease-splash hover:-translate-y-[3px] hover:border-active"
+              >
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-muted text-brand" aria-hidden="true">
+                  <Icon name={cat.icon} class="h-5 w-5" />
+                </span>
+                <span>
+                  <span class="block font-display text-lg font-semibold text-primary group-hover:text-brand">{cat.name}</span>
+                  <span class="mt-1 line-clamp-2 block text-sm text-secondary">{cat.description}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

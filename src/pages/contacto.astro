@@ -1,0 +1,85 @@
+---
+/** Contacto (RF-30) mediante Netlify Forms: formulario estático, sin backend propio. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { site } from '../data/site';
+
+const fieldClass =
+  'mt-2 w-full rounded-xl border border-subtle bg-surface px-4 py-3 text-primary placeholder:text-muted transition-[border-color,box-shadow] duration-200 hover:border-active focus:border-active focus:shadow-[0_0_0_4px_var(--brand-primary-muted)] focus:outline-none';
+const labelClass = 'block text-sm font-medium text-primary';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Escríbenos para sugerir temas, proponer una herramienta o informar de un error en CodeSplash."
+>
+  <PageHeader
+    eyebrow="Contacto"
+    title="Hablemos"
+    description="¿Quieres sugerir un tema, proponer una herramienta nueva o avisarnos de un error? Te leemos."
+  />
+
+  <section class="mx-auto max-w-2xl px-4 pb-24 sm:px-6 lg:px-8">
+    {
+      site.contactEmail && (
+        <p class="mb-6 text-secondary">
+          También puedes escribirnos directamente a{' '}
+          <a href={`mailto:${site.contactEmail}`} class="font-medium text-brand underline underline-offset-2">
+            {site.contactEmail}
+          </a>
+          .
+        </p>
+      )
+    }
+    <form
+      name="contacto"
+      method="POST"
+      action="/contacto/gracias"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="space-y-6 rounded-2xl border border-subtle bg-surface-elevated/40 p-6 sm:p-8"
+    >
+      <input type="hidden" name="form-name" value="contacto" />
+      <p class="hidden">
+        <label>No rellenes este campo: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+
+      <div>
+        <label for="nombre" class={labelClass}>Nombre</label>
+        <input id="nombre" name="nombre" type="text" required autocomplete="name" maxlength="100" class={fieldClass} />
+      </div>
+
+      <div>
+        <label for="email" class={labelClass}>Correo electrónico</label>
+        <input id="email" name="email" type="email" required autocomplete="email" maxlength="200" class={fieldClass} />
+      </div>
+
+      <div>
+        <label for="motivo" class={labelClass}>Motivo</label>
+        <select id="motivo" name="motivo" class={fieldClass}>
+          <option>Sugerencia de tema</option>
+          <option>Propuesta de herramienta</option>
+          <option>Informar de un error</option>
+          <option>Otro</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mensaje" class={labelClass}>Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6" required minlength="10" maxlength="3000" class={fieldClass}></textarea>
+      </div>
+
+      <p class="text-xs leading-relaxed text-muted">
+        Usaremos tus datos solo para responderte. Más información en nuestra
+        <a href="/privacidad" class="text-brand underline underline-offset-2">política de privacidad</a>.
+      </p>
+
+      <button
+        type="submit"
+        class="w-full rounded-xl bg-brand px-6 py-3 font-semibold text-on-brand transition-[background-color,box-shadow] duration-200 hover:bg-brand-hover hover:shadow-[0_0_24px_0_var(--brand-glow)] sm:w-auto"
+      >
+        Enviar mensaje
+      </button>
+    </form>
+  </section>
+</BaseLayout>

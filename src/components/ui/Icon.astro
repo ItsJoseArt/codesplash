@@ -1,0 +1,27 @@
+---
+/** Icono SVG lineal decorativo. Añade `label` solo si el icono transmite información por sí mismo. */
+import { icons, type IconName } from '../../lib/icons';
+
+interface Props {
+  name: IconName;
+  class?: string;
+  label?: string;
+}
+
+const { name, class: className = 'h-5 w-5', label } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+>
+  <path d={icons[name]}></path>
+</svg>

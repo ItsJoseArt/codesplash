@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import SiteSearch from '../components/search/SiteSearch';
+import { categoryList } from '../data/categories';
+import { getToolUrl, tools } from '../data/tools';
+
+const suggestions = [
+  ...tools.map((tool) => ({ label: tool.shortName, href: getToolUrl(tool) })),
+  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}` })),
+];
+---
+
+<BaseLayout
+  title="Buscar"
+  description="Busca artículos, guías y herramientas de CodeSplash al instante."
+>
+  <PageHeader eyebrow="Buscador" title="¿Qué estás buscando?" />
+  <section class="mx-auto max-w-3xl px-4 pb-24 sm:px-6 lg:px-8">
+    <!-- Visible en el primer pantallazo y es el propósito único de la página. -->
+    <SiteSearch client:load suggestions={suggestions} />
+  </section>
+</BaseLayout>

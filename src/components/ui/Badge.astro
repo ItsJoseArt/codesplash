@@ -1,0 +1,26 @@
+---
+/** Etiqueta compacta para categorías, familias y estados. */
+interface Props {
+  variant?: 'brand' | 'neutral' | 'success' | 'warning';
+  class?: string;
+}
+
+const { variant = 'brand', class: className } = Astro.props;
+
+const variants = {
+  brand: 'bg-brand-muted text-brand',
+  neutral: 'bg-surface-elevated text-secondary border border-subtle',
+  success: 'bg-success/15 text-success',
+  warning: 'bg-warning/15 text-warning',
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex w-fit items-center gap-1.5 rounded-md px-2 py-1 font-mono text-xs font-medium leading-none',
+    variants[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>

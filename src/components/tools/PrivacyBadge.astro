@@ -1,0 +1,27 @@
+---
+/** Aviso de procesamiento 100 % local, obligatorio en toda herramienta del MVP (RF-10). */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+{
+  compact ? (
+    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-success">
+      <Icon name="shield" class="h-3.5 w-3.5" />
+      100 % local
+    </span>
+  ) : (
+    <div role="note" class="flex items-start gap-3 rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm">
+      <Icon name="shield" class="mt-0.5 h-5 w-5 shrink-0 text-success" />
+      <p class="text-secondary">
+        <strong class="font-semibold text-primary">Procesamiento 100 % local.</strong> Todo ocurre en tu navegador: ningún
+        dato ni archivo se envía a servidores externos.
+      </p>
+    </div>
+  )
+}

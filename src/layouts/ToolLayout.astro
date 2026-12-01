@@ -1,0 +1,87 @@
+---
+/**
+ * Plantilla estándar de herramienta (RF-10, RF-11): cabecera, aviso de privacidad,
+ * área de trabajo (slot) y guía de uso debajo de la herramienta.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/ui/Icon.astro';
+import PrivacyBadge from '../components/tools/PrivacyBadge.astro';
+import { site } from '../data/site';
+import { toolFamilies, type Tool } from '../data/tools';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const family = toolFamilies[tool.family];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: tool.name,
+  description: tool.description,
+  url: new URL(Astro.url.pathname, Astro.site).toString(),
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Cualquiera (navegador web)',
+  inLanguage: site.lang,
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+
+<BaseLayout title={tool.name} description={tool.description} noindex={tool.status !== 'available'}>
+  {tool.status === 'available' && <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+  <div class="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 md:pt-14 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/herramientas" class="hover:text-brand">Herramientas</a></li>
+        <li aria-hidden="true">/</li>
+        <li>{family.name}</li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 flex flex-col gap-5 sm:flex-row sm:items-start">
+      <span
+        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-active bg-brand-muted text-brand"
+        aria-hidden="true"
+      >
+        <Icon name={tool.icon} class="h-7 w-7" />
+      </span>
+      <div>
+        <div class="flex flex-wrap gap-2">
+          <Badge variant="neutral">{family.name}</Badge>
+          {tool.status === 'in-development' && <Badge variant="warning">En desarrollo</Badge>}
+        </div>
+        <h1 class="mt-3 text-3xl md:text-4xl">{tool.name}</h1>
+        <p class="mt-3 max-w-[65ch] text-secondary">{tool.description}</p>
+      </div>
+    </header>
+
+    <div class="mt-8">
+      <PrivacyBadge />
+    </div>
+
+    <section aria-label="Área de trabajo" class="mt-6 rounded-2xl border border-subtle bg-surface p-4 sm:p-6">
+      <slot />
+    </section>
+
+    <section aria-labelledby="como-usar" class="mt-14">
+      <h2 id="como-usar" class="text-2xl">Cómo se usa</h2>
+      <ol class="mt-6 grid gap-4 sm:grid-cols-2">
+        {
+          tool.howTo.map((step, i) => (
+            <li class="flex gap-4 rounded-xl border border-subtle bg-surface p-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-muted font-mono text-sm font-semibold text-brand">
+                {i + 1}
+              </span>
+              <p class="text-sm leading-relaxed text-secondary">{step}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+  </div>
+</BaseLayout>

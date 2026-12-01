@@ -1,0 +1,24 @@
+---
+/** Página de error personalizada (RF-04). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import ButtonLink from '../components/ui/ButtonLink.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o ha cambiado de dirección." noindex>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+    <p class="text-center font-mono text-sm font-medium text-brand">Error 404</p>
+    <div class="mt-6">
+      <EmptyState
+        icon="compass"
+        title="Esta página se fue por el desagüe"
+        description="La dirección que buscas no existe o ha cambiado. Puedes volver al inicio o seguir explorando desde aquí."
+      >
+        <ButtonLink href="/">Ir al inicio</ButtonLink>
+        <ButtonLink href="/herramientas" variant="secondary">Herramientas</ButtonLink>
+        <ButtonLink href="/blog" variant="secondary">Blog</ButtonLink>
+        <ButtonLink href="/buscar" variant="ghost">Buscar</ButtonLink>
+      </EmptyState>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+/** Filtro de categorías del blog como navegación estática. */
+import { categoryList, type CategorySlug } from '../../data/categories';
+
+interface Props {
+  current?: CategorySlug;
+}
+
+const { current } = Astro.props;
+
+const items = [
+  { label: 'Todo', href: '/blog', active: current === undefined },
+  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}`, active: current === cat.slug })),
+];
+---
+
+<nav aria-label="Categorías del blog" class="-mx-4 overflow-x-auto px-4 pb-1">
+  <ul class="flex w-max gap-2">
+    {
+      items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.active ? 'page' : undefined}
+            class="block whitespace-nowrap rounded-full border border-subtle px-4 py-2 text-sm font-medium text-secondary transition-colors hover:border-active hover:text-primary aria-[current=page]:border-active aria-[current=page]:bg-brand-muted aria-[current=page]:text-brand"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

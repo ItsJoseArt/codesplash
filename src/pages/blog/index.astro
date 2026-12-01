@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/ui/PageHeader.astro';
+import EmptyState from '../../components/ui/EmptyState.astro';
+import ButtonLink from '../../components/ui/ButtonLink.astro';
+import Icon from '../../components/ui/Icon.astro';
+import ArticleGrid from '../../components/editorial/ArticleGrid.astro';
+import CategoryNav from '../../components/editorial/CategoryNav.astro';
+import { categoryList } from '../../data/categories';
+import { getPosts, POSTS_PER_PAGE } from '../../lib/content';
+
+const posts = await getPosts();
+const latest = posts.slice(0, POSTS_PER_PAGE);
+const countByCategory = Object.fromEntries(
+  categoryList.map((cat) => [cat.slug, posts.filter((p) => p.data.category === cat.slug).length]),
+);
+---
+
+<BaseLayout
+  title="Blog de tecnología y programación"
+  description="Guías, tutoriales y artículos de programación, informática, software y móviles en español, con ejemplos prácticos y explicaciones claras."
+>
+  <PageHeader
+    eyebrow="Centro de aprendizaje"
+    title="Blog de tecnología y programación"
+    description="Rutas de aprendizaje, tutoriales y guías prácticas para entender la tecnología y aplicarla desde el primer día."
+  >
+    <div class="mt-8">
+      <CategoryNav />
+    </div>
+  </PageHeader>
+
+  <section aria-labelledby="categorias" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <h2 id="categorias" class="sr-only">Categorías</h2>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        categoryList.map((cat) => (
+          <li>
+            <a
+              href={`/blog/${cat.slug}`}
+              class="group flex h-full flex-col rounded-2xl border border-subtle bg-surface p-5 transition-[border-color,transform] duration-[250ms] ease-splash hover:-translate-y-[3px] hover:border-active"
+            >
+              <span class="flex items-center justify-between">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-muted text-brand" aria-hidden="true">
+                  <Icon name={cat.icon} class="h-5 w-5" />
+                </span>
+                <span class="font-mono text-xs text-muted">
+                  {countByCategory[cat.slug]} {countByCategory[cat.slug] === 1 ? 'artículo' : 'artículos'}
+                </span>
+              </span>
+              <span class="mt-4 font-display text-lg font-semibold text-primary">{cat.name}</span>
+              <span class="mt-2 line-clamp-3 text-sm leading-relaxed text-secondary">{cat.description}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="recientes" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <h2 id="recientes" class="text-2xl md:text-3xl">Publicaciones recientes</h2>
+    <div class="mt-8">
+      {
+        latest.length > 0 ? (
+          <ArticleGrid posts={latest} />
+        ) : (
+          <EmptyState
+            icon="book"
+            title="Los primeros artículos están en camino"
+            description="Estamos preparando las rutas de Hardware desde cero y Aprende a programar. Mientras tanto, prueba nuestras herramientas gratuitas."
+          >
+            <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
+          </EmptyState>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

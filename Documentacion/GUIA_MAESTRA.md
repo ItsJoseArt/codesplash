@@ -112,11 +112,11 @@ Documentos dentro de `CodeSplash/documentation/`:
 
 ### Fase 4 --- Preparación del entorno de desarrollo
 **Importante:** Comienza únicamente tras aprobar las Fases 1, 2 y 3.
-- Verificar Node.js y npm en el entorno local.
+- Verificar Node.js y pnpm en el entorno local.
 - Inicializar proyecto Astro + TypeScript + React + Tailwind CSS.
 - Configurar estructura de carpetas según `ARCHITECTURE.md`.
 - Inicializar Git y vincular repositorio en GitHub.
-- Verificar primera compilación limpia (`npm run build`).
+- Verificar primera compilación limpia (`pnpm run build`).
 
 ### Fase 5 --- Implementación de la estructura base
 - Layout global (`BaseLayout`), tema oscuro, tipografía y tokens de `DESIGN_SYSTEM.md`.

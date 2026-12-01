@@ -23,12 +23,12 @@ El desarrollo se divide en **tres grandes horizontes**:
 | Fase | Nombre de la Fase | Prioridad | Dependencia previa | Estado actual |
 | :--- | :--- | :--- | :--- | :--- |
 | **Fase 0** | Organización inicial y alcance | Crítica | Ninguna | Completada |
-| **Fase 1** | Documentación del proyecto (`documentation/`) | Crítica | Fase 0 | **En progreso** |
-| **Fase 2** | Definición de contenido y estrategia editorial | Alta | Fase 1 | Pendiente |
-| **Fase 3** | Diseño UX/UI y flujos de pantalla | Alta | Fases 1 y 2 | Pendiente |
-| **Fase 4** | Preparación del entorno de desarrollo | Crítica | Fases 1, 2 y 3 | Pendiente |
-| **Fase 5** | Implementación de la estructura base (Blog + Core) | Crítica | Fase 4 | Pendiente |
-| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | Pendiente |
+| **Fase 1** | Documentación del proyecto (`Documentacion/`) | Crítica | Fase 0 | Completada |
+| **Fase 2** | Definición de contenido y estrategia editorial | Alta | Fase 1 | Completada |
+| **Fase 3** | Diseño UX/UI y flujos de pantalla | Alta | Fases 1 y 2 | Completada |
+| **Fase 4** | Preparación del entorno de desarrollo | Crítica | Fases 1, 2 y 3 | Completada |
+| **Fase 5** | Implementación de la estructura base (Blog + Core) | Crítica | Fase 4 | Completada |
+| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | **Siguiente** |
 | **Fase 7** | Redacción y carga de los 15 artículos iniciales | Alta | Fases 2 y 5 | Pendiente |
 | **Fase 8** | SEO técnico, analítica y rendimiento | Alta | Fases 6 y 7 | Pendiente |
 | **Fase 9** | Pruebas y control de calidad (QA) | Crítica | Fase 8 | Pendiente |
@@ -44,7 +44,7 @@ El desarrollo se divide en **tres grandes horizontes**:
 - **Hitos:** Carpeta `CodeSplash` abierta en VS Code, carpeta `documentation/` creada, definición de roles (Usuario, Gemini, Claude Code, GitHub, Netlify) y regla de no instalar código antes de cerrar documentación.
 - **Criterio de salida:** Cumplido.
 
-### Fase 1 --- Documentación del proyecto (EN PROGRESO)
+### Fase 1 --- Documentación del proyecto (COMPLETADA)
 - **Hitos:** Elaborar y aprobar los 8 documentos rectores dentro de `CodeSplash/documentation/`:
   - `GUIA_MAESTRA_CODESPLASH.md` (v2.0 — Aprobado)
   - `PROJECT.md` (v2.0 — Aprobado)
@@ -56,7 +56,7 @@ El desarrollo se divide en **tres grandes horizontes**:
   - `CLAUDE.md` (Pendiente)
 - **Criterio de salida:** Todos los documentos guardados, sincronizados y confirmados por el propietario.
 
-### Fase 2 --- Definición de contenido y estrategia editorial
+### Fase 2 --- Definición de contenido y estrategia editorial (COMPLETADA)
 - **Hitos:**
   1. Delimitar fronteras temáticas entre *Informática*, *Móviles*, *Software* y *Programación*.
   2. Crear la plantilla estándar de artículo (estructura de encabezados, metadatos, tono y nivel técnico).
@@ -64,7 +64,7 @@ El desarrollo se divide en **tres grandes horizontes**:
   4. Definir estándares para imágenes y textos alternativos.
 - **Criterio de salida:** Lista y esquemas de los 15 artículos aprobados antes de redactarlos.
 
-### Fase 3 --- Diseño UX/UI
+### Fase 3 --- Diseño UX/UI (COMPLETADA)
 - **Hitos:**
   1. Mapa del sitio completo y jerarquía de navegación.
   2. Especificación visual/wireframes de: Inicio híbrido, Categoría, Artículo, Directorio de Herramientas, Herramienta individual y Buscador.
@@ -72,36 +72,36 @@ El desarrollo se divide en **tres grandes horizontes**:
   4. Revisión de estados vacíos, carga, éxito, error y sin coincidencias.
 - **Criterio de salida:** Flujos y pantallas validados para que Claude Code implemente sin ambigüedades.
 
-### Fase 4 --- Preparación del entorno de desarrollo
+### Fase 4 --- Preparación del entorno de desarrollo (COMPLETADA)
 - **Hitos:**
-  1. Verificar instalación de Node.js (LTS) y npm en el equipo.
+  1. Verificar instalación de Node.js (LTS) y pnpm en el equipo.
   2. Inicializar proyecto Astro + TypeScript + React + Tailwind CSS.
   3. Crear la estructura de carpetas exacta definida en `ARCHITECTURE.md`.
   4. Configurar tipografías, tokens de `DESIGN_SYSTEM.md` y archivo `CLAUDE.md` en la raíz si corresponde.
   5. Inicializar repositorio Git y conectar con GitHub.
-- **Criterio de salida:** `npm run dev` y `npm run build` funcionan sin errores ni advertencias críticas.
+- **Criterio de salida:** `pnpm run dev` y `pnpm run build` funcionan sin errores ni advertencias críticas.
 
-### Fase 5 --- Implementación de la estructura base
+### Fase 5 --- Implementación de la estructura base (COMPLETADA)
 - **Hitos:**
   1. `BaseLayout.astro`, `Navbar` con glassmorphism, menú móvil y `Footer`.
   2. Página de inicio híbrida (Hero dinámico + acceso a herramientas + artículos destacados).
-  3. Colecciones de contenido (`src/content/config.ts`), vistas de categoría paginadas y plantilla `ArticleLayout.astro`.
+  3. Colecciones de contenido (`src/content.config.ts`), vistas de categoría paginadas y plantilla `ArticleLayout.astro`.
   4. Directorio `/herramientas` conectado al registro modular `src/data/tools.ts`.
   5. Buscador estático unificado (`/search-index.json` + componente React) y páginas institucionales/legales + `404.astro`.
 - **Criterio de salida:** Navegación completa funcional en móvil y escritorio con contenido de prueba.
 
 ### Fase 6 --- Implementación de las 3 Herramientas Digitales del MVP
 - **Hitos:**
-  1. **Formateador y Validador JSON** (`src/tools/json-formatter/`): formateo, minificación, validación con línea de error, carga de `.json` y copiado.
-  2. **Compresor y Redimensionador de Imágenes** (`src/tools/image-compressor/`): soporte JPG/PNG/WebP, slider de calidad, redimensionamiento proporcional, comparativa de peso y descarga local.
-  3. **Generador de Contraseñas Seguras** (`src/tools/password-generator/`): `crypto.getRandomValues()`, longitud 8–64, filtros de caracteres, medidor de entropía y copiado rápido.
+  1. **Formateador y Validador JSON** (`src/tools/formateador-json/`): formateo, minificación, validación con línea de error, carga de `.json` y copiado.
+  2. **Compresor y Redimensionador de Imágenes** (`src/tools/compresor-imagenes/`): soporte JPG/PNG/WebP, slider de calidad, redimensionamiento proporcional, comparativa de peso y descarga local.
+  3. **Generador de Contraseñas Seguras** (`src/tools/generador-contrasenas/`): `crypto.getRandomValues()`, longitud 8–64, filtros de caracteres, medidor de entropía y copiado rápido.
 - **Criterio de salida:** Las 3 herramientas pasan sus pruebas de aceptación y funcionan 100 % sin conexión una vez cargada la página.
 
 ### Fase 7 --- Carga de contenido inicial
 - **Hitos:**
   1. Redactar los 15 artículos definidos en la Fase 2 siguiendo el estándar editorial.
   2. Verificar precisión técnica, bloques de código, enlaces internos (conectando artículos con las herramientas cuando sea útil) e imágenes optimizadas.
-- **Criterio de salida:** Los 15 artículos publicados en `src/content/blog/` sin errores de esquema Zod ni enlaces rotos.
+- **Criterio de salida:** Los 15 artículos publicados en `src/content/articulos/` y `src/content/guias/` sin errores de esquema Zod ni enlaces rotos.
 
 ### Fase 8 --- SEO técnico, analítica y rendimiento
 - **Hitos:**
@@ -118,7 +118,7 @@ El desarrollo se divide en **tres grandes horizontes**:
 ### Fase 10 --- Publicación en Netlify
 - **Hitos:**
   1. Vincular repositorio definitivo de GitHub en Netlify.
-  2. Configurar build (`npm run build`), directorio `dist` y variables de entorno.
+  2. Configurar build (`pnpm run build`), directorio `dist` y variables de entorno.
   3. Verificar HTTPS, probar el sitio en producción y dar de alta el `sitemap-index.xml` en Google Search Console.
 - **Criterio de salida:** MVP público en vivo y funcionando correctamente.
 

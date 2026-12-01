@@ -1,0 +1,29 @@
+---
+/** Tabla de contenidos estática a partir de los encabezados H2/H3 del artículo (RF-07). */
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  items.length >= 3 && (
+    <nav aria-labelledby="toc-title" class="rounded-2xl border border-subtle bg-surface p-5">
+      <h2 id="toc-title" class="font-sans text-xs font-semibold uppercase tracking-wider text-muted">
+        En este artículo
+      </h2>
+      <ol class="mt-4 space-y-2 text-sm">
+        {items.map((h) => (
+          <li class:list={[h.depth === 3 && 'pl-4']}>
+            <a href={`#${h.slug}`} class="text-secondary transition-colors hover:text-brand">
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}

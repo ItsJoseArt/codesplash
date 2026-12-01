@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/ui/EmptyState.astro';
+import ButtonLink from '../../components/ui/ButtonLink.astro';
+---
+
+<BaseLayout title="Mensaje enviado" description="Hemos recibido tu mensaje." noindex>
+  <section class="mx-auto max-w-2xl px-4 py-20 sm:px-6 lg:px-8">
+    <EmptyState
+      icon="mail"
+      title="¡Gracias por escribirnos!"
+      description="Hemos recibido tu mensaje y te responderemos lo antes posible."
+    >
+      <ButtonLink href="/">Volver al inicio</ButtonLink>
+    </EmptyState>
+  </section>
+</BaseLayout>

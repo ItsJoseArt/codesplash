@@ -1,0 +1,20 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Post } from '../../lib/content';
+
+interface Props {
+  posts: Post[];
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    posts.map((post, index) => (
+      <li>
+        <ArticleCard post={post} eager={index < 3} />
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,22 @@
+---
+/** Estado vacío reutilizable (sin artículos, sin resultados, en construcción). */
+import MascotSlot from './MascotSlot.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  title: string;
+  description: string;
+  icon?: IconName;
+}
+
+const { title, description, icon } = Astro.props;
+---
+
+<div class="flex flex-col items-center rounded-2xl border border-dashed border-subtle bg-surface/50 px-6 py-14 text-center">
+  <MascotSlot icon={icon} />
+  <h2 class="mt-6 text-xl md:text-2xl">{title}</h2>
+  <p class="mt-3 max-w-[50ch] text-secondary">{description}</p>
+  <div class="mt-8 flex flex-wrap justify-center gap-3">
+    <slot />
+  </div>
+</div>

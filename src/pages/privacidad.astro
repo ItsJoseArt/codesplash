@@ -1,0 +1,79 @@
+---
+/**
+ * Política de privacidad y aviso legal (RF-31).
+ * IMPORTANTE: actualizar cuando se active analítica (Fase 8), publicidad o afiliados (Fase 11).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import { site } from '../data/site';
+import { formatDate, toIsoDate } from '../lib/format';
+
+const lastUpdated = new Date('2026-12-01');
+---
+
+<BaseLayout
+  title="Política de privacidad y aviso legal"
+  description="Cómo trata CodeSplash tus datos: herramientas 100 % locales, sin cookies de seguimiento y uso limitado de la información de contacto."
+>
+  <PageHeader eyebrow="Legal" title="Política de privacidad y aviso legal">
+    <p class="mt-4 text-sm text-muted">
+      Última actualización: <time datetime={toIsoDate(lastUpdated)}>{formatDate(lastUpdated)}</time>
+    </p>
+  </PageHeader>
+
+  <div class="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+    <div class="prose-cs">
+      <h2>Responsable del sitio</h2>
+      <p>
+        {site.name} es un proyecto creado y gestionado por <strong>{site.author}</strong>, responsable del sitio web y del
+        tratamiento de los datos descritos en esta política. Puedes ponerte en contacto a través de la
+        <a href="/contacto">página de contacto</a>.
+      </p>
+
+      <h2>1. Herramientas digitales: procesamiento 100 % local</h2>
+      <p>
+        Todas las herramientas de {site.name} funcionan íntegramente en tu navegador. Los archivos, imágenes, fragmentos
+        JSON o contraseñas que uses <strong>no se envían a ningún servidor</strong>, no los almacenamos y no tenemos acceso
+        a ellos. Tampoco se guardan en el almacenamiento local de tu navegador sin tu consentimiento explícito.
+      </p>
+
+      <h2>2. Cookies y analítica</h2>
+      <p>
+        Actualmente {site.name} no utiliza cookies propias ni de terceros con fines de seguimiento o publicidad, ni
+        herramientas de analítica. Si en el futuro incorporamos analítica web respetuosa con la privacidad o publicidad,
+        actualizaremos esta política antes de activarlas e informaremos de forma clara sobre las opciones disponibles.
+      </p>
+
+      <h2>3. Formulario de contacto</h2>
+      <p>
+        Si nos escribes a través del formulario de contacto, recogemos tu nombre, correo electrónico y el contenido del
+        mensaje con el único fin de responderte. El formulario se gestiona mediante el servicio de formularios de nuestro
+        proveedor de alojamiento (Netlify). No usamos estos datos para enviarte comunicaciones comerciales ni los cedemos a
+        terceros.
+      </p>
+
+      <h2>4. Alojamiento</h2>
+      <p>
+        El sitio se sirve a través de la red de distribución de nuestro proveedor de alojamiento, que puede registrar datos
+        técnicos básicos (como la dirección IP o el navegador) para garantizar la seguridad y el funcionamiento del servicio.
+      </p>
+
+      <h2>5. Tus derechos</h2>
+      <p>
+        Puedes solicitar en cualquier momento el acceso, la rectificación o la eliminación de los datos que nos hayas
+        facilitado mediante el formulario de contacto, escribiéndonos desde la <a href="/contacto">página de contacto</a>.
+      </p>
+
+      <h2>6. Condiciones de uso</h2>
+      <p>
+        El contenido editorial de {site.name} tiene fines informativos y educativos. Aunque verificamos la información
+        antes de publicarla, no garantizamos que esté libre de errores ni nos hacemos responsables del uso que se haga de
+        ella. Las herramientas se ofrecen gratuitamente «tal cual», sin garantías de ningún tipo.
+      </p>
+      <p>
+        Los textos, el diseño y la marca {site.name} están protegidos por la normativa de propiedad intelectual. Puedes
+        citar y enlazar nuestro contenido indicando la fuente.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -57,7 +57,7 @@ Todos los commits deben escribirse en español claro y descriptivo siguiendo el 
 - **Componentes React (Islas):** `PascalCase.tsx` (ej. `JsonFormatterTool.tsx`, `SearchModal.tsx`).
 - **Utilidades, datos y servicios TypeScript:** `camelCase.ts` (ej. `tools.ts`, `formatDate.ts`).
 - **Rutas y páginas web (`src/pages/`):** `kebab-case` en español (ej. `sobre-nosotros.astro`, `/herramientas/formateador-json`).
-- **Artículos Markdown/MDX (`src/content/blog/`):** `kebab-case.md` o `.mdx` sin tildes ni caracteres especiales (ej. `como-elegir-ssd-nvme.md`).
+- **Artículos Markdown/MDX (`src/content/articulos/` y `src/content/guias/`):** `kebab-case.md` o `.mdx` sin tildes ni caracteres especiales (ej. `como-elegir-ssd-nvme.md`).
 
 ### 4.2 Reglas de TypeScript y React
 - Utilizar **TypeScript estricto** (`strict: true`). Evitar el uso de `any`; definir interfaces claras para entradas, salidas y estados de herramientas.
@@ -82,7 +82,7 @@ Todos los commits deben escribirse en español claro y descriptivo siguiendo el 
 ## 6. Lista de verificación antes de confirmar una tarea (Definition of Done)
 
 Antes de dar por finalizada cualquier implementación o pull request:
-- [ ] El proyecto compila limpiamente sin errores de TypeScript ni de Astro (`npm run build`).
+- [ ] El proyecto compila limpiamente sin errores de TypeScript ni de Astro (`pnpm run build` y `pnpm run check`).
 - [ ] No existen errores ni advertencias críticas en la consola del navegador.
 - [ ] La interfaz funciona correctamente en vista móvil (`360px`) y escritorio (`1280px+`).
 - [ ] Se respetan las reglas de privacidad local (ningún dato de herramientas sale del navegador).

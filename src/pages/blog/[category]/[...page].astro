@@ -1,0 +1,65 @@
+---
+/** Listado paginado por categoría (RF-06): /blog/<categoria> y /blog/<categoria>/2, … */
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/ui/PageHeader.astro';
+import EmptyState from '../../../components/ui/EmptyState.astro';
+import ButtonLink from '../../../components/ui/ButtonLink.astro';
+import ArticleGrid from '../../../components/editorial/ArticleGrid.astro';
+import CategoryNav from '../../../components/editorial/CategoryNav.astro';
+import Pagination from '../../../components/editorial/Pagination.astro';
+import { categoryList, type Category } from '../../../data/categories';
+import { getPostsByCategory, POSTS_PER_PAGE, type Post } from '../../../lib/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const pages = await Promise.all(
+    categoryList.map(async (category) => {
+      const posts = await getPostsByCategory(category.slug);
+      return paginate(posts, {
+        params: { category: category.slug },
+        props: { category },
+        pageSize: POSTS_PER_PAGE,
+      });
+    }),
+  );
+  return pages.flat();
+}) satisfies GetStaticPaths;
+
+interface Props {
+  category: Category;
+  page: Page<Post>;
+}
+
+const { category, page } = Astro.props;
+const title = page.currentPage > 1 ? `${category.name} (página ${page.currentPage})` : category.name;
+---
+
+<BaseLayout title={`${title}: artículos y guías`} description={category.description}>
+  <PageHeader eyebrow="Blog" title={category.name} description={category.description}>
+    <div class="mt-8">
+      <CategoryNav current={category.slug} />
+    </div>
+  </PageHeader>
+
+  <section aria-label={`Artículos de ${category.name}`} class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    {
+      page.data.length > 0 ? (
+        <>
+          <ArticleGrid posts={page.data} />
+          <Pagination currentPage={page.currentPage} lastPage={page.lastPage} prevUrl={page.url.prev} nextUrl={page.url.next} />
+        </>
+      ) : (
+        <EmptyState
+          icon={category.icon}
+          title={`Pronto habrá contenido de ${category.name}`}
+          description="Esta categoría aún no tiene publicaciones. Explora el resto del blog o prueba nuestras herramientas."
+        >
+          <ButtonLink href="/blog" variant="secondary">
+            Ir al blog
+          </ButtonLink>
+          <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
+        </EmptyState>
+      )
+    }
+  </section>
+</BaseLayout>

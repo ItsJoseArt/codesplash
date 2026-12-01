@@ -1,9 +1,9 @@
 # CodeSplash --- Arquitectura Técnica del Sistema
 
 **Nombre del proyecto:** CodeSplash
-**Versión del documento:** 1.1
-**Estado:** Planificación y documentación
-**Basado en:** `PROJECT.md` (v2.0), `REQUIREMENTS.md` (v1.0) y `GUIA_MAESTRA_CODESPLASH.md` (v2.0)
+**Versión del documento:** 1.2
+**Estado:** Implementada (Fase 5 completada)
+**Basado en:** `PROJECT.md` (v2.0), `REQUERIMIENTOS.md` (v1.0) y `GUIA_MAESTRA.md` (v2.0)
 
 ---
 
@@ -21,86 +21,138 @@ Esta arquitectura responde a dos necesidades críticas del proyecto:
 
 | Capa | Tecnología | Justificación técnica |
 | :--- | :--- | :--- |
-| **Framework Core** | Astro (última versión estable) | Generación estática ultrarrápida, Content Collections tipadas y soporte nativo para islas React. |
-| **Interactividad (UI Tools)** | React + TypeScript | Gestión de estado complejo en tiempo real (validación JSON, sliders de compresión de imagen, generador criptográfico) con tipado estricto. |
-| **Estilos** | Tailwind CSS | Desarrollo rápido basado en tokens de diseño oscuro, consistencia visual y CSS mínimo en producción. |
-| **Contenido Editorial** | Markdown / MDX + Astro Content Collections | Validación automática de metadatos (frontmatter) mediante esquemas Zod y soporte para componentes dentro de artículos. |
-| **Buscador** | Índice JSON estático en compilación + Filtro React | Búsqueda unificada instantánea (artículos + herramientas) sin costos de API externas ni latencia de red. |
+| **Framework Core** | Astro 7 (`output: "static"`) | Generación estática ultrarrápida, Content Collections tipadas y soporte nativo para islas React. |
+| **Interactividad (UI Tools)** | React 19 + TypeScript (estricto) | Gestión de estado complejo en tiempo real (validación JSON, sliders de compresión de imagen, generador criptográfico) con tipado estricto. |
+| **Estilos** | Tailwind CSS v4 (`@tailwindcss/vite`) | Tokens del tema declarados en CSS con `@theme`; consistencia visual y CSS mínimo en producción. |
+| **Contenido Editorial** | Markdown / MDX (`@astrojs/mdx`) + Content Collections | Validación automática de metadatos (frontmatter) mediante esquemas Zod y soporte para componentes dentro de artículos. |
+| **Buscador** | Índice JSON estático en compilación + isla React | Búsqueda unificada instantánea (artículos + herramientas) sin costos de API externas ni latencia de red. |
+| **Tipografía** | `@fontsource-variable` (Inter, Space Grotesk, JetBrains Mono) | Fuentes autoalojadas: sin peticiones a terceros y sin saltos de diseño. |
+| **Gestor de paquetes** | pnpm | Obligatorio (ver `CLAUDE.md`). Nunca `npm` ni `npx`. |
 | **Control de Versiones** | Git + GitHub | Flujo de ramas ordenado y despliegue continuo. |
 | **Hosting y CI/CD** | Netlify | Despliegue automático desde GitHub, CDN global, HTTPS gratuito y soporte nativo para formularios estáticos (Netlify Forms). |
 
 ---
 
-## 3. Estructura de directorios prevista
+## 3. Estructura de directorios (implementada)
 
-*(Nota: Esta estructura se creará únicamente al iniciar la Fase 4 de implementación).*
+*(Estructura real del repositorio tras la Fase 5. Cualquier cambio estructural debe reflejarse aquí).*
 
 ```text
 CodeSplash/
-├── documentation/                 # Documentación maestra y especificaciones aprobadas
-│   ├── GUIA_MAESTRA_CODESPLASH.md
-│   ├── PROJECT.md
-│   ├── REQUIREMENTS.md
-│   ├── ARCHITECTURE.md
-│   ├── DESIGN_SYSTEM.md
-│   ├── ROADMAP.md
-│   ├── CONTRIBUTING.md
-│   ├── CLAUDE.md
-│   └── EDITORIAL_PLAN.md
-├── public/                        # Activos estáticos públicos sin procesar
-│   ├── favicon.svg
+├── Documentacion/                 # Documentación maestra y especificaciones aprobadas
+├── CLAUDE.md                      # Reglas de desarrollo para Claude Code
+├── public/                        # Activos estáticos servidos tal cual
+│   ├── favicon.svg / favicon.ico
 │   ├── robots.txt
 │   └── images/
-│       └── og-default.png         # Imagen por defecto para redes sociales
+│       └── og-default.png         # Imagen Open Graph por defecto (se genera con `pnpm run og:generate`)
+├── scripts/
+│   └── generate-og-image.mjs      # Genera og-default.png desde un SVG con los tokens Cyber-Aqua
 ├── src/
-│   ├── assets/                    # Imágenes editoriales optimizadas por Astro
-│   ├── components/                # Componentes reutilizables
-│   │   ├── layout/                # Header, Footer, Navbar, MobileMenu, SeoHead
-│   │   ├── blog/                  # ArticleCard, CategoryBadge, TableOfContents, SeriesNav
-│   │   ├── tools/                 # Contenedores comunes (ToolWorkspace, PrivacyBadge, ToolCard)
-│   │   ├── search/                # SearchModal / SearchBar interactivo (React)
-│   │   └── ui/                    # Botones, badges, alertas y primitivos visuales
-│   ├── tools/                     # Módulos independientes de cada herramienta (React)
-│   │   ├── json-formatter/        # Lógica y UI del Formateador/Validador JSON
-│   │   ├── image-compressor/      # Lógica y UI del Compresor/Redimensionador de Imágenes
-│   │   └── password-generator/    # Lógica y UI del Generador de Contraseñas
-│   ├── content/                   # Colecciones de contenido editorial (Astro Content Collections)
-│   │   ├── config.ts              # Esquemas de validación Zod
-│   │   └── blog/                  # Artículos organizados o etiquetados por categoría
-│   │       ├── informatica/
-│   │       ├── moviles/
-│   │       ├── software/
-│   │       └── programacion/
-│   ├── data/                      # Configuración estructurada del sitio
-│   │   ├── categories.ts          # Definición de las 4 categorías del blog
-│   │   ├── tools.ts               # Registro maestro de herramientas y familias
-│   │   └── navigation.ts          # Enlaces principales y de footer
-│   ├── layouts/                   # Plantillas base de página
-│   │   ├── BaseLayout.astro       # Estructura HTML global, fuentes, SEO y tema oscuro
-│   │   ├── ArticleLayout.astro    # Plantilla de lectura editorial (con soporte de series)
-│   │   └── ToolPageLayout.astro   # Plantilla estándar para herramientas digitales
-│   ├── pages/                     # Enrutamiento basado en archivos de Astro
-│   │   ├── index.astro            # Página de inicio híbrida
+│   ├── content.config.ts          # Esquemas Zod de las colecciones (ubicación oficial desde Astro 5)
+│   ├── components/
+│   │   ├── layout/                # Navbar (menú móvil sin JS + atajo Ctrl/⌘ K) y Footer
+│   │   ├── ui/                    # Primitivos: Icon, Badge, ButtonLink, PageHeader, EmptyState, MascotSlot
+│   │   ├── editorial/             # ArticleCard, ArticleGrid, CategoryNav, Pagination, TableOfContents, SeriesNav
+│   │   ├── tools/                 # ToolCard, PrivacyBadge (en Fase 6: ToolWorkspace y piezas comunes)
+│   │   └── search/                # SiteSearch.tsx — isla React del buscador (única isla actual)
+│   ├── content/                   # Archivos Markdown / MDX (la configuración vive en src/content.config.ts)
+│   │   ├── articulos/             # Artículos independientes (análisis, comparativas, consejos)
+│   │   └── guias/                 # Lecciones de rutas y cursos (usan series + seriesOrder)
+│   ├── data/                      # Catálogos estáticos tipados
+│   │   ├── site.ts                # Nombre, lema, descripción e idioma del sitio
+│   │   ├── navigation.ts          # Enlaces del Navbar y del Footer
+│   │   ├── categories.ts          # Las 4 categorías oficiales del blog
+│   │   └── tools.ts               # Registro maestro de herramientas y familias (RNF-07)
+│   ├── layouts/
+│   │   ├── BaseLayout.astro       # HTML global, SEO, Open Graph, canonical, enlace "Saltar al contenido"
+│   │   ├── ArticleLayout.astro    # Lectura editorial: TOC, serie, JSON-LD TechArticle, relacionados
+│   │   └── ToolLayout.astro       # Herramienta: aviso de privacidad, área de trabajo, guía de uso, JSON-LD
+│   ├── lib/                       # Utilidades puras de TypeScript
+│   │   ├── content.ts             # Consultas del blog (une articulos + guias, borradores, series, relacionados)
+│   │   ├── format.ts              # Fechas en español y tiempo de lectura
+│   │   ├── icons.ts               # Trazos SVG de la iconografía
+│   │   └── search.ts              # Normalización y puntuación del buscador (compartida por endpoint e isla)
+│   ├── pages/
+│   │   ├── index.astro            # Inicio híbrido (hero, herramientas, artículos, categorías)
 │   │   ├── blog/
 │   │   │   ├── index.astro        # Índice general del blog
 │   │   │   ├── [category]/
-│   │   │   │   └── [...page].astro # Listado paginado por categoría
-│   │   │   └── [slug].astro       # Vista individual de artículo
+│   │   │   │   └── [...page].astro # Listado paginado por categoría (9 por página)
+│   │   │   └── [slug].astro       # Vista individual de artículo o lección
 │   │   ├── herramientas/
-│   │   │   ├── index.astro        # Directorio general de herramientas por familia
-│   │   │   └── [slug].astro       # Ruta dinámica que monta cada herramienta
-│   │   ├── buscar.astro           # Página dedicada de resultados de búsqueda
-│   │   ├── sobre-nosotros.astro   # Página institucional
-│   │   ├── contacto.astro         # Página de contacto
+│   │   │   ├── index.astro        # Directorio por familias + "Próximamente"
+│   │   │   └── [slug].astro       # Monta cada herramienta del registro
+│   │   ├── buscar.astro           # Buscador unificado (isla SiteSearch)
+│   │   ├── search-index.json.ts   # Índice estático del buscador generado en compilación
+│   │   ├── sobre-nosotros.astro
+│   │   ├── contacto.astro         # Formulario Netlify Forms (con honeypot)
+│   │   ├── contacto/gracias.astro # Confirmación de envío (noindex)
 │   │   ├── privacidad.astro       # Política de privacidad y aviso legal
-│   │   ├── search-index.json.ts   # Endpoint estático que genera el índice del buscador
-│   │   └── 404.astro              # Página de error 404 personalizada
-│   ├── services/                  # Capa de abstracción para procesamiento y futuras APIs
-│   │   └── processing/            # Interfaces para procesamiento local vs. servidor futuro
+│   │   └── 404.astro
 │   ├── styles/
-│   │   └── global.css             # Configuración base de Tailwind y variables de tema
-│   └── utils/                     # Funciones auxiliares (fechas, tiempo de lectura, SEO)
-├── astro.config.mjs
-├── tailwind.config.mjs
-├── tsconfig.json
+│   │   └── global.css             # Tailwind v4, tokens Cyber-Aqua, estilos base y .prose-cs
+│   └── tools/                     # Módulos React de cada herramienta (se crean en la Fase 6)
+│       ├── formateador-json/
+│       ├── compresor-imagenes/
+│       └── generador-contrasenas/
+├── astro.config.mjs               # Integraciones (React, MDX, sitemap) y Tailwind vía @tailwindcss/vite
+├── tsconfig.json                  # Extiende astro/tsconfigs/strict
 └── package.json
+```
+
+> **Nota:** No existe `tailwind.config.mjs`. Con Tailwind CSS v4 la configuración del tema se declara en CSS mediante `@theme` dentro de `src/styles/global.css`.
+
+### 3.1 Utilidades de Tailwind disponibles
+
+Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
+
+| Grupo | Clases |
+| :--- | :--- |
+| Fondos | `bg-canvas`, `bg-surface`, `bg-surface-elevated`, `bg-glass` |
+| Marca | `bg-brand`, `bg-brand-hover`, `bg-brand-muted`, `text-brand`, `bg-brand-secondary` |
+| Texto | `text-primary`, `text-secondary`, `text-muted`, `text-on-brand` |
+| Bordes | `border-subtle`, `border-active` |
+| Estados | `success`, `warning`, `error`, `info` (con cualquier prefijo: `text-`, `bg-`, `border-`) |
+| Tipografía | `font-display`, `font-sans`, `font-mono` |
+| Movimiento | `ease-splash` |
+
+> El fondo principal es `bg-canvas` (no `bg-base`) para no chocar con la utilidad de tamaño `text-base` de Tailwind.
+
+---
+
+## 4. Decisiones técnicas implementadas (Fase 5)
+
+### 4.1 Contenido editorial
+- **Dos colecciones, un solo blog:** `articulos` y `guias` comparten el mismo esquema y se publican juntas en `/blog/<slug>`. `src/lib/content.ts` las une y las ordena por fecha.
+- **Slug = nombre del archivo** (sin carpetas). Debe ser único entre ambas colecciones y no puede coincidir con una categoría (`programacion`, `informatica`, `software`, `moviles`). Si ocurre, la compilación falla con un mensaje claro.
+- **Borradores:** con `draft: true` el artículo se ve en `pnpm run dev` (con la etiqueta "Borrador") y nunca se publica en producción.
+- **Validaciones del esquema:** `heroImageAlt` es obligatorio si hay `heroImage`; `series` y `seriesOrder` van juntos; `updatedDate` no puede ser anterior a `pubDate`.
+- **Plantilla:** `src/content/articulos/plantilla-de-articulo.md` (borrador) documenta el frontmatter y la estructura de `PLAN_EDITORIAL.md` §4.
+- **Imágenes editoriales:** se guardan en `src/assets/blog/` y se referencian con ruta relativa en `heroImage` para que Astro las optimice.
+
+### 4.2 Herramientas
+- Cada herramienta se registra en `src/data/tools.ts` con un `status`:
+  - `in-development`: la página existe con estado "En construcción", lleva `noindex` y queda fuera del sitemap.
+  - `available`: se indexa, entra en el sitemap y añade JSON-LD `WebApplication`.
+- En la Fase 6, `src/pages/herramientas/[slug].astro` montará la isla React de `src/tools/<slug>/` con `client:visible`.
+
+### 4.3 Buscador
+- `search-index.json` se genera en compilación con las herramientas y los artículos publicados.
+- La isla `SiteSearch` (React, `client:load` porque es el propósito único de la página y está en el primer pantallazo) descarga el índice una vez y filtra en memoria, sin tildes ni distinción de mayúsculas. La consulta se sincroniza con `?q=`.
+- Sin JavaScript, el formulario sigue funcionando como `GET /buscar?q=...`.
+- **Atajo `Ctrl/⌘ + K`:** script en línea de pocas líneas en el Navbar. Es la única excepción al "cero JS" fuera de las islas.
+
+### 4.4 Rendimiento y SEO
+- Todas las páginas son HTML estático sin JavaScript, salvo `/buscar`.
+- `BaseLayout` emite `<title>`, `description`, `canonical`, Open Graph y Twitter Card, y acepta `noindex`.
+- El sitemap excluye las páginas `noindex` (configurado en `astro.config.mjs`).
+- Resaltado de código con Shiki (tema `github-dark-dimmed`) en tiempo de compilación.
+
+### 4.5 Verificación
+- `pnpm run build`: compilación de producción.
+- `pnpm run check`: verificación de tipos de Astro y TypeScript (`@astrojs/check`). Requiere TypeScript 6, porque `astro check` todavía no es compatible con TypeScript 7.
+
+---
+
+**Fin del documento --- Arquitectura Técnica del Sistema (ARQUITECTURA.md)**

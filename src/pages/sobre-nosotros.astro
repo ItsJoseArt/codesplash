@@ -1,0 +1,74 @@
+---
+/** Sobre CodeSplash (RF-29): propósito, enfoque editorial y compromiso de privacidad. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import ButtonLink from '../components/ui/ButtonLink.astro';
+import Icon from '../components/ui/Icon.astro';
+import type { IconName } from '../lib/icons';
+
+const principles: { icon: IconName; title: string; text: string }[] = [
+  {
+    icon: 'book',
+    title: 'Aprender haciendo',
+    text: 'Explicamos el porqué de cada concepto con ejemplos reales, errores frecuentes y proyectos prácticos. Rutas progresivas para avanzar sin saltarte etapas.',
+  },
+  {
+    icon: 'shield',
+    title: 'Privacidad por diseño',
+    text: 'Nuestras herramientas procesan todo en tu navegador. Tus archivos, contraseñas y datos nunca se envían a nuestros servidores.',
+  },
+  {
+    icon: 'zap',
+    title: 'Rápido y sin fricción',
+    text: 'Sin registros, sin instalaciones y sin anuncios intrusivos. Abres la página y resuelves lo que necesitas en segundos.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sobre CodeSplash"
+  description="Conoce el propósito de CodeSplash: contenido técnico claro en español y herramientas digitales gratuitas que respetan tu privacidad."
+>
+  <PageHeader
+    eyebrow="Sobre nosotros"
+    title="Tecnología comprensible y herramientas que respetan tu privacidad"
+    description="CodeSplash nace para acercar la tecnología a la comunidad hispanohablante: contenido didáctico y riguroso, junto a utilidades digitales gratuitas que resuelven tareas reales."
+  />
+
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <ul class="grid gap-6 md:grid-cols-3">
+      {
+        principles.map((p) => (
+          <li class="rounded-2xl border border-subtle bg-surface p-6">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-muted text-brand" aria-hidden="true">
+              <Icon name={p.icon} class="h-5 w-5" />
+            </span>
+            <h2 class="mt-5 text-xl">{p.title}</h2>
+            <p class="mt-2 leading-relaxed text-secondary">{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <section aria-labelledby="para-quien" class="prose-cs mt-16">
+      <h2 id="para-quien">¿Para quién es CodeSplash?</h2>
+      <p>
+        Para estudiantes de informática y redes, programadores que empiezan o que quieren afianzar fundamentos, personas
+        que trabajan a diario con archivos e imágenes y cualquier entusiasta de la tecnología que prefiera aprender en
+        español con explicaciones claras.
+      </p>
+      <h2>Cómo trabajamos el contenido</h2>
+      <p>
+        Cada artículo pertenece a una de nuestras cuatro categorías: <strong>Programación</strong>,
+        <strong>Informática</strong>, <strong>Software</strong> y <strong>Móviles</strong>. Verificamos el código y los
+        procedimientos antes de publicarlos, y solo recomendamos una herramienta cuando aporta una solución natural al tema
+        tratado.
+      </p>
+    </section>
+
+    <div class="mt-12 flex flex-col gap-3 sm:flex-row">
+      <ButtonLink href="/herramientas">Probar las herramientas</ButtonLink>
+      <ButtonLink href="/contacto" variant="secondary">Escríbenos</ButtonLink>
+    </div>
+  </div>
+</BaseLayout>

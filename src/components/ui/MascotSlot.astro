@@ -1,0 +1,25 @@
+---
+/**
+ * Espacio reservado para la futura mascota "Gota Digital" (DISEÑO_SISTEMA §5).
+ * En el MVP muestra un icono; en la Fase 11 se sustituirá por el personaje animado
+ * sin alterar la maquetación (el tamaño del contenedor es fijo).
+ */
+import Icon from './Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  icon?: IconName;
+  mood?: 'neutral' | 'happy' | 'alert';
+}
+
+const { icon = 'compass', mood = 'neutral' } = Astro.props;
+---
+
+<div
+  class="relative flex h-20 w-20 items-center justify-center rounded-3xl border border-active bg-brand-muted text-brand shadow-[0_0_40px_-8px_var(--brand-glow)]"
+  data-mascot-slot
+  data-mood={mood}
+  aria-hidden="true"
+>
+  <Icon name={icon} class="h-9 w-9" />
+</div>

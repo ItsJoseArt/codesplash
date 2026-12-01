@@ -1,0 +1,131 @@
+---
+/**
+ * Plantilla de lectura editorial (RF-07): cabecera, imagen destacada, tabla de contenidos,
+ * navegación de serie, cuerpo Markdown/MDX y artículos relacionados.
+ */
+import type { MarkdownHeading } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from './BaseLayout.astro';
+import Badge from '../components/ui/Badge.astro';
+import Icon from '../components/ui/Icon.astro';
+import ArticleGrid from '../components/editorial/ArticleGrid.astro';
+import SeriesNav from '../components/editorial/SeriesNav.astro';
+import TableOfContents from '../components/editorial/TableOfContents.astro';
+import { categories } from '../data/categories';
+import { site } from '../data/site';
+import { getRelatedPosts, getSeriesPosts, type Post } from '../lib/content';
+import { formatDate, readingTime, toIsoDate } from '../lib/format';
+
+interface Props {
+  post: Post;
+  headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, category, pubDate, updatedDate, heroImage, heroImageAlt, series, draft } = post.data;
+const cat = categories[category];
+const minutes = readingTime(post.body);
+
+const seriesPosts = series ? await getSeriesPosts(series) : [];
+const related = await getRelatedPosts(post);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description,
+  inLanguage: site.lang,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  articleSection: cat.name,
+  keywords: post.data.tags.join(', ') || undefined,
+  publisher: { '@type': 'Organization', name: site.name },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
+};
+---
+
+<BaseLayout title={title} description={description} type="article" image={heroImage?.src} noindex={draft}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 md:pt-14 lg:px-8">
+    <nav aria-label="Ruta de navegación" class="text-sm text-muted">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href="/blog" class="hover:text-brand">Blog</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a href={`/blog/${cat.slug}`} class="hover:text-brand">{cat.name}</a></li>
+      </ol>
+    </nav>
+
+    <header class="mt-6 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2">
+        <Badge>{cat.name}</Badge>
+        {draft && <Badge variant="warning">Borrador: no se publica en producción</Badge>}
+      </div>
+      <h1 class="mt-5">{title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-secondary">{description}</p>
+      <p class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        <span class="flex items-center gap-1.5">
+          <Icon name="calendar" class="h-4 w-4" />
+          <time datetime={toIsoDate(pubDate)}>{formatDate(pubDate)}</time>
+        </span>
+        {
+          updatedDate && (
+            <span>
+              Actualizado el <time datetime={toIsoDate(updatedDate)}>{formatDate(updatedDate)}</time>
+            </span>
+          )
+        }
+        <span class="flex items-center gap-1.5">
+          <Icon name="clock" class="h-4 w-4" />
+          {minutes} min de lectura
+        </span>
+      </p>
+    </header>
+
+    {
+      heroImage && (
+        <figure class="mt-10 max-w-5xl overflow-hidden rounded-2xl border border-subtle">
+          <Image
+            src={heroImage}
+            alt={heroImageAlt ?? ''}
+            widths={[640, 1024, 1600]}
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-video w-full object-cover"
+          />
+        </figure>
+      )
+    }
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+      <div class="min-w-0 max-w-3xl">
+        {series && seriesPosts.length > 1 && <SeriesNav series={series} posts={seriesPosts} currentId={post.id} />}
+        <div class="prose-cs mt-10 first:mt-0">
+          <slot />
+        </div>
+      </div>
+
+      <aside class="order-first lg:order-none">
+        <div class="lg:sticky lg:top-24">
+          <TableOfContents headings={headings} />
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section aria-labelledby="relacionados" class="border-t border-subtle">
+        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <h2 id="relacionados" class="text-2xl md:text-3xl">
+            Sigue aprendiendo
+          </h2>
+          <div class="mt-8">
+            <ArticleGrid posts={related} />
+          </div>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

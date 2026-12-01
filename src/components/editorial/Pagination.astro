@@ -1,0 +1,41 @@
+---
+/** Paginación accesible para listados (RF-06). */
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string | undefined;
+  nextUrl?: string | undefined;
+}
+
+const { currentPage, lastPage, prevUrl, nextUrl } = Astro.props;
+const linkClass =
+  'flex items-center gap-2 rounded-xl border border-subtle bg-surface px-4 py-2 text-sm font-medium text-primary transition-colors hover:border-active';
+---
+
+{
+  lastPage > 1 && (
+    <nav aria-label="Paginación" class="mt-12 flex items-center justify-between gap-4">
+      {prevUrl ? (
+        <a href={prevUrl} class={linkClass} rel="prev">
+          <Icon name="arrowLeft" class="h-4 w-4" />
+          Anterior
+        </a>
+      ) : (
+        <span />
+      )}
+      <p class="text-sm text-muted">
+        Página {currentPage} de {lastPage}
+      </p>
+      {nextUrl ? (
+        <a href={nextUrl} class={linkClass} rel="next">
+          Siguiente
+          <Icon name="arrowRight" class="h-4 w-4" />
+        </a>
+      ) : (
+        <span />
+      )}
+    </nav>
+  )
+}
