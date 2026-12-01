@@ -100,7 +100,7 @@ export const tools: Tool[] = [
       'Reduce el peso de imágenes JPG, PNG y WebP, cambia sus dimensiones y conviértelas de formato sin perder el control de la calidad.',
     family: 'image',
     icon: 'image',
-    status: 'in-development',
+    status: 'available',
     keywords: ['imagen', 'comprimir', 'redimensionar', 'webp', 'png', 'jpg', 'optimizar', 'convertir'],
     howTo: [
       'Arrastra una imagen JPG, PNG o WebP o selecciónala desde tu dispositivo.',

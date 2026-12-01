@@ -96,7 +96,7 @@ CodeSplash/
 │       ├── shared/                # Piezas comunes: useCopyToClipboard.ts, download.ts
 │       ├── generador-contrasenas/ # generator.ts + PasswordGenerator.tsx (disponible)
 │       ├── formateador-json/      # json-tools.ts + JsonFormatter.tsx (disponible)
-│       └── compresor-imagenes/    # Fase 6 (pendiente)
+│       └── compresor-imagenes/    # image-tools.ts + image-processing.ts + ImageCompressor.tsx (disponible)
 ├── astro.config.mjs               # Integraciones (React, MDX, sitemap) y Tailwind vía @tailwindcss/vite
 ├── tsconfig.json                  # Extiende astro/tsconfigs/strict
 └── package.json
@@ -141,6 +141,12 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 - **Privacidad:** los resultados sensibles (como las contraseñas) se generan solo en el cliente, nunca durante la compilación, para que no queden en el HTML.
 - **Piezas compartidas:** `src/tools/shared/` reúne la lógica común de las islas (copiar con confirmación de 2 s, descargar archivos generados en el navegador).
 - **Formateador JSON sin `JSON.parse`:** usa un analizador propio (`json-tools.ts`) que conserva el texto original de cada valor y reorganiza los tokens. Así no se pierde precisión en números grandes (por ejemplo, IDs mayores que 2^53) y los errores salen en español con línea y columna exactas en cualquier navegador. Está probado frente a `JSON.parse` con miles de entradas mutadas al azar.
+- **Compresor de imágenes:**
+  - El formato se detecta por la firma del archivo (primeros bytes), no por la extensión. HEIC, AVIF y GIF reciben mensajes específicos.
+  - Procesa con canvas (`OffscreenCanvas` si está disponible) y aplica la orientación EXIF al decodificar. Reduce por mitades para que no queden bordes dentados.
+  - Las dimensiones se limitan a 16 384 px por lado y unos 16,7 millones de píxeles (el límite de Safari en iOS).
+  - Rellena de blanco la transparencia al convertir a JPG. Detecta cuándo el navegador no sabe codificar WebP y avisa.
+  - Recodificar elimina los metadatos EXIF/GPS (ventaja de privacidad que se muestra en la interfaz). La lógica pura (`image-tools.ts`) está separada del trabajo con canvas (`image-processing.ts`).
 
 ### 4.3 Buscador
 - `search-index.json` se genera en compilación con las herramientas y los artículos publicados.
