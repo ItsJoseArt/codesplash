@@ -1,0 +1,20 @@
+# Normaliza los saltos de línea a LF en todo el repositorio.
+# Evita diferencias entre Windows (desarrollo) y Linux (compilación en Netlify).
+* text=auto eol=lf
+
+# Scripts de Windows que necesitan CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Archivos binarios: nunca se convierten ni se comparan como texto
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
