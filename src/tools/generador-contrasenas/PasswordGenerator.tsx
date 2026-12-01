@@ -2,7 +2,8 @@
  * Isla React del Generador de Contraseñas Seguras (RF-22 a RF-25, HU-03).
  * Todo ocurre en el navegador: no hay red, ni almacenamiento, ni registros.
  */
-import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent } from 'react';
+import { useCallback, useEffect, useId, useState, type ChangeEvent } from 'react';
+import { useCopyToClipboard } from '../shared/useCopyToClipboard';
 import {
   AMBIGUOUS,
   DEFAULT_OPTIONS,
@@ -31,16 +32,11 @@ const STRENGTH_STYLES: Record<StrengthLevel, { bar: string; text: string }> = {
   'very-strong': { bar: 'bg-success', text: 'text-success' },
 };
 
-type CopyState = 'idle' | 'copied' | 'error';
-
-const COPY_FEEDBACK_MS = 2000;
-
 export default function PasswordGenerator() {
   const [options, setOptions] = useState<GeneratorOptions>(DEFAULT_OPTIONS);
   const [lengthInput, setLengthInput] = useState(String(DEFAULT_OPTIONS.length));
   const [password, setPassword] = useState('');
-  const [copyState, setCopyState] = useState<CopyState>('idle');
-  const copyTimer = useRef<number | undefined>(undefined);
+  const { state: copyState, copy, reset: resetCopy } = useCopyToClipboard();
 
   const ids = {
     output: useId(),
@@ -51,15 +47,13 @@ export default function PasswordGenerator() {
 
   const regenerate = useCallback(() => {
     setPassword(generatePassword(options));
-    setCopyState('idle');
-  }, [options]);
+    resetCopy();
+  }, [options, resetCopy]);
 
   // Se genera en el cliente (no en el servidor) para que la contraseña nunca exista en el HTML.
   useEffect(() => {
     regenerate();
   }, [regenerate]);
-
-  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   const strength = estimateStrength(options);
   const styles = STRENGTH_STYLES[strength.level];
@@ -90,18 +84,6 @@ export default function PasswordGenerator() {
     });
   }
 
-  async function copy() {
-    if (!password) return;
-    window.clearTimeout(copyTimer.current);
-    try {
-      await navigator.clipboard.writeText(password);
-      setCopyState('copied');
-    } catch {
-      setCopyState('error');
-    }
-    copyTimer.current = window.setTimeout(() => setCopyState('idle'), COPY_FEEDBACK_MS);
-  }
-
   return (
     <div className="space-y-8">
       {/* Resultado */}
@@ -128,7 +110,7 @@ export default function PasswordGenerator() {
             </button>
             <button
               type="button"
-              onClick={copy}
+              onClick={() => copy(password)}
               disabled={!password}
               className={`flex h-12 min-w-32 items-center justify-center gap-2 rounded-xl px-5 font-semibold transition-[background-color,box-shadow,color] duration-200 disabled:opacity-50 ${
                 copyState === 'copied'

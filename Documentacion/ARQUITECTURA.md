@@ -93,8 +93,9 @@ CodeSplash/
 │   ├── styles/
 │   │   └── global.css             # Tailwind v4, tokens Cyber-Aqua, estilos base y .prose-cs
 │   └── tools/                     # Un módulo por herramienta: lógica pura (.ts) + isla React (.tsx)
+│       ├── shared/                # Piezas comunes: useCopyToClipboard.ts, download.ts
 │       ├── generador-contrasenas/ # generator.ts + PasswordGenerator.tsx (disponible)
-│       ├── formateador-json/      # Fase 6 (pendiente)
+│       ├── formateador-json/      # json-tools.ts + JsonFormatter.tsx (disponible)
 │       └── compresor-imagenes/    # Fase 6 (pendiente)
 ├── astro.config.mjs               # Integraciones (React, MDX, sitemap) y Tailwind vía @tailwindcss/vite
 ├── tsconfig.json                  # Extiende astro/tsconfigs/strict
@@ -138,6 +139,8 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 - **Patrón de módulo:** cada herramienta vive en `src/tools/<slug>/`, con la lógica pura separada de la interfaz (`*.ts` sin React ni DOM, fácil de probar) y una isla `*.tsx`.
 - **Montaje:** `src/components/tools/ToolMount.astro` asocia cada slug con su isla (`client:visible`). Para añadir una herramienta se importa su componente allí y se cambia su `status` a `available` en `tools.ts`.
 - **Privacidad:** los resultados sensibles (como las contraseñas) se generan solo en el cliente, nunca durante la compilación, para que no queden en el HTML.
+- **Piezas compartidas:** `src/tools/shared/` reúne la lógica común de las islas (copiar con confirmación de 2 s, descargar archivos generados en el navegador).
+- **Formateador JSON sin `JSON.parse`:** usa un analizador propio (`json-tools.ts`) que conserva el texto original de cada valor y reorganiza los tokens. Así no se pierde precisión en números grandes (por ejemplo, IDs mayores que 2^53) y los errores salen en español con línea y columna exactas en cualquier navegador. Está probado frente a `JSON.parse` con miles de entradas mutadas al azar.
 
 ### 4.3 Buscador
 - `search-index.json` se genera en compilación con las herramientas y los artículos publicados.

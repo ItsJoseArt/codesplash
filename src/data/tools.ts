@@ -83,7 +83,7 @@ export const tools: Tool[] = [
       'Formatea, valida y minifica JSON al instante. Detecta errores de sintaxis e indica la posición aproximada del fallo.',
     family: 'developer',
     icon: 'braces',
-    status: 'in-development',
+    status: 'available',
     keywords: ['json', 'formatear', 'validar', 'minificar', 'prettify', 'beautify', 'api'],
     howTo: [
       'Pega tu JSON o carga un archivo .json desde tu equipo.',

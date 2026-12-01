@@ -6,6 +6,7 @@
  */
 import EmptyState from '../ui/EmptyState.astro';
 import ButtonLink from '../ui/ButtonLink.astro';
+import JsonFormatter from '../../tools/formateador-json/JsonFormatter';
 import PasswordGenerator from '../../tools/generador-contrasenas/PasswordGenerator';
 import type { Tool } from '../../data/tools';
 
@@ -17,6 +18,7 @@ const { tool } = Astro.props;
 const isAvailable = tool.status === 'available';
 ---
 
+{isAvailable && tool.slug === 'formateador-json' && <JsonFormatter client:visible />}
 {isAvailable && tool.slug === 'generador-contrasenas' && <PasswordGenerator client:visible />}
 
 {
