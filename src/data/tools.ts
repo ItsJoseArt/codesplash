@@ -117,7 +117,7 @@ export const tools: Tool[] = [
       'Crea contraseñas aleatorias y robustas con criptografía nativa del navegador. Elige longitud y tipos de caracteres.',
     family: 'security',
     icon: 'key',
-    status: 'in-development',
+    status: 'available',
     keywords: ['contraseña', 'password', 'seguridad', 'generador', 'aleatoria', 'entropía', 'clave'],
     howTo: [
       'Elige la longitud de la contraseña (entre 8 y 64 caracteres).',

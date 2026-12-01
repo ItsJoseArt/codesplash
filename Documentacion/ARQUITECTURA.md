@@ -54,8 +54,8 @@ CodeSplash/
 │   │   ├── layout/                # Navbar (menú móvil sin JS + atajo Ctrl/⌘ K) y Footer
 │   │   ├── ui/                    # Primitivos: Icon, Badge, ButtonLink, PageHeader, EmptyState, MascotSlot
 │   │   ├── editorial/             # ArticleCard, ArticleGrid, CategoryNav, Pagination, TableOfContents, SeriesNav
-│   │   ├── tools/                 # ToolCard, PrivacyBadge (en Fase 6: ToolWorkspace y piezas comunes)
-│   │   └── search/                # SiteSearch.tsx — isla React del buscador (única isla actual)
+│   │   ├── tools/                 # ToolCard, PrivacyBadge y ToolMount (asocia cada slug con su isla)
+│   │   └── search/                # SiteSearch.tsx — isla React del buscador
 │   ├── content/                   # Archivos Markdown / MDX (la configuración vive en src/content.config.ts)
 │   │   ├── articulos/             # Artículos independientes (análisis, comparativas, consejos)
 │   │   └── guias/                 # Lecciones de rutas y cursos (usan series + seriesOrder)
@@ -92,10 +92,10 @@ CodeSplash/
 │   │   └── 404.astro
 │   ├── styles/
 │   │   └── global.css             # Tailwind v4, tokens Cyber-Aqua, estilos base y .prose-cs
-│   └── tools/                     # Módulos React de cada herramienta (se crean en la Fase 6)
-│       ├── formateador-json/
-│       ├── compresor-imagenes/
-│       └── generador-contrasenas/
+│   └── tools/                     # Un módulo por herramienta: lógica pura (.ts) + isla React (.tsx)
+│       ├── generador-contrasenas/ # generator.ts + PasswordGenerator.tsx (disponible)
+│       ├── formateador-json/      # Fase 6 (pendiente)
+│       └── compresor-imagenes/    # Fase 6 (pendiente)
 ├── astro.config.mjs               # Integraciones (React, MDX, sitemap) y Tailwind vía @tailwindcss/vite
 ├── tsconfig.json                  # Extiende astro/tsconfigs/strict
 └── package.json
@@ -135,7 +135,9 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 - Cada herramienta se registra en `src/data/tools.ts` con un `status`:
   - `in-development`: la página existe con estado "En construcción", lleva `noindex` y queda fuera del sitemap.
   - `available`: se indexa, entra en el sitemap y añade JSON-LD `WebApplication`.
-- En la Fase 6, `src/pages/herramientas/[slug].astro` montará la isla React de `src/tools/<slug>/` con `client:visible`.
+- **Patrón de módulo:** cada herramienta vive en `src/tools/<slug>/`, con la lógica pura separada de la interfaz (`*.ts` sin React ni DOM, fácil de probar) y una isla `*.tsx`.
+- **Montaje:** `src/components/tools/ToolMount.astro` asocia cada slug con su isla (`client:visible`). Para añadir una herramienta se importa su componente allí y se cambia su `status` a `available` en `tools.ts`.
+- **Privacidad:** los resultados sensibles (como las contraseñas) se generan solo en el cliente, nunca durante la compilación, para que no queden en el HTML.
 
 ### 4.3 Buscador
 - `search-index.json` se genera en compilación con las herramientas y los artículos publicados.
@@ -144,7 +146,7 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 - **Atajo `Ctrl/⌘ + K`:** script en línea de pocas líneas en el Navbar. Es la única excepción al "cero JS" fuera de las islas.
 
 ### 4.4 Rendimiento y SEO
-- Todas las páginas son HTML estático sin JavaScript, salvo `/buscar`.
+- Todas las páginas son HTML estático sin JavaScript, salvo `/buscar` y las herramientas disponibles (cada una carga solo su propia isla).
 - `BaseLayout` emite `<title>`, `description`, `canonical`, Open Graph y Twitter Card, y acepta `noindex`.
 - El sitemap excluye las páginas `noindex` (configurado en `astro.config.mjs`).
 - Resaltado de código con Shiki (tema `github-dark-dimmed`) en tiempo de compilación.

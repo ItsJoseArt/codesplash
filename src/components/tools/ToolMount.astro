@@ -1,0 +1,35 @@
+---
+/**
+ * Monta la isla React de cada herramienta según su slug.
+ * Para añadir una herramienta: importar su componente de src/tools/<slug>/ y añadir su caso aquí.
+ * Las directivas de hidratación deben ser estáticas, por eso cada caso se escribe explícitamente.
+ */
+import EmptyState from '../ui/EmptyState.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import PasswordGenerator from '../../tools/generador-contrasenas/PasswordGenerator';
+import type { Tool } from '../../data/tools';
+
+interface Props {
+  tool: Tool;
+}
+
+const { tool } = Astro.props;
+const isAvailable = tool.status === 'available';
+---
+
+{isAvailable && tool.slug === 'generador-contrasenas' && <PasswordGenerator client:visible />}
+
+{
+  !isAvailable && (
+    <EmptyState
+      icon={tool.icon}
+      title="Estamos construyendo esta herramienta"
+      description="Muy pronto podrás usarla aquí mismo, gratis y sin que tus datos salgan de tu navegador."
+    >
+      <ButtonLink href="/herramientas" variant="secondary">
+        Ver todas las herramientas
+      </ButtonLink>
+      <ButtonLink href="/blog">Leer el blog</ButtonLink>
+    </EmptyState>
+  )
+}

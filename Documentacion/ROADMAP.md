@@ -28,7 +28,7 @@ El desarrollo se divide en **tres grandes horizontes**:
 | **Fase 3** | Diseño UX/UI y flujos de pantalla | Alta | Fases 1 y 2 | Completada |
 | **Fase 4** | Preparación del entorno de desarrollo | Crítica | Fases 1, 2 y 3 | Completada |
 | **Fase 5** | Implementación de la estructura base (Blog + Core) | Crítica | Fase 4 | Completada |
-| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | **Siguiente** |
+| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | **En progreso** (1 de 3) |
 | **Fase 7** | Redacción y carga de los 15 artículos iniciales | Alta | Fases 2 y 5 | Pendiente |
 | **Fase 8** | SEO técnico, analítica y rendimiento | Alta | Fases 6 y 7 | Pendiente |
 | **Fase 9** | Pruebas y control de calidad (QA) | Crítica | Fase 8 | Pendiente |

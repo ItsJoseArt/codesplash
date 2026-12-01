@@ -1,12 +1,8 @@
 ---
-/**
- * Ruta dinámica que monta cada herramienta del registro (RF-11).
- * En la Fase 6 cada slug montará su isla React desde src/tools/<slug>/ con client:visible.
- */
+/** Ruta dinámica que monta cada herramienta del registro (RF-11). */
 import type { GetStaticPaths } from 'astro';
 import ToolLayout from '../../layouts/ToolLayout.astro';
-import EmptyState from '../../components/ui/EmptyState.astro';
-import ButtonLink from '../../components/ui/ButtonLink.astro';
+import ToolMount from '../../components/tools/ToolMount.astro';
 import { tools, type Tool } from '../../data/tools';
 
 export const getStaticPaths = (() => tools.map((tool) => ({ params: { slug: tool.slug }, props: { tool } }))) satisfies GetStaticPaths;
@@ -19,14 +15,5 @@ const { tool } = Astro.props;
 ---
 
 <ToolLayout tool={tool}>
-  <EmptyState
-    icon={tool.icon}
-    title="Estamos construyendo esta herramienta"
-    description="Muy pronto podrás usarla aquí mismo, gratis y sin que tus datos salgan de tu navegador."
-  >
-    <ButtonLink href="/herramientas" variant="secondary">
-      Ver todas las herramientas
-    </ButtonLink>
-    <ButtonLink href="/blog">Leer el blog</ButtonLink>
-  </EmptyState>
+  <ToolMount tool={tool} />
 </ToolLayout>
