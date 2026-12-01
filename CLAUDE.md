@@ -1,76 +1,66 @@
-# CLAUDE.md --- Instrucciones Operativas para Claude Code
+# CLAUDE.md — Reglas de Desarrollo para CodeSplash
 
-**Proyecto:** CodeSplash
-**Versión del documento:** 1.0
-**Rol del agente:** Agente de implementación de código dentro de Visual Studio Code
-**Idioma de trabajo:** Español
+Eres el ingeniero principal y arquitecto frontend de **CodeSplash**, una plataforma educativa, editorial y de herramientas interactivas enfocada en programación, tecnología y desarrollo de software en español.
 
----
+Antes de escribir código, crear componentes, modificar estilos o agregar contenido, consulta obligatoriamente la documentación maestra ubicada en la carpeta `Documentacion/`:
 
-## 1. Contexto del proyecto
-
-**CodeSplash** es una plataforma web tecnológica integral en español que combina:
-1. **Tech Blog (Portal Editorial):** Artículos, tutoriales y guías en Markdown/MDX divididos en 4 categorías: `informatica`, `moviles`, `software` y `programacion`.
-2. **Suite de Herramientas Digitales:** Catálogo modular de utilidades gratuitas. En el **MVP (v1.0)** incluye 3 herramientas ejecutadas **100 % localmente en el navegador**:
-   - **Formateador y Validador JSON** (`developer-tools`)
-   - **Compresor y Redimensionador de Imágenes** (`image-tools`)
-   - **Generador de Contraseñas Seguras** (`security-tools`)
+- `Documentacion/PROJECT.md` — Visión general, público objetivo y alcance del producto.
+- `Documentacion/REQUERIMIENTOS.md` — Requerimientos funcionales, no funcionales y criterios de aceptación.
+- `Documentacion/ARQUITECTURA.md` — Estructura de carpetas, rutas, Content Collections, islas de React y rendimiento.
+- `Documentacion/DISEÑO_SISTEMA.md` — Tokens de color, tipografía, espaciado, superficies y tema visual **Cyber-Aqua**.
+- `Documentacion/UI.md` — Especificación de componentes de interfaz, estados interactivos y accesibilidad.
+- `Documentacion/PLAN_EDITORIAL.md` — Pilares temáticos, tono editorial, taxonomía y estructura de artículos.
+- `Documentacion/CONTRIBUCION.md` — Estándares de código, convenciones de commits y flujo de trabajo.
+- `Documentacion/ROADMAP.md` — Fases del proyecto y entregables priorizados.
+- `Documentacion/GUIA_MAESTRA.md` — Referencia integral y decisiones técnicas clave.
 
 ---
 
-## 2. Documentos rectores obligatorios
+## 1. Stack Tecnológico y Entorno
 
-Antes de crear o modificar código, debes leer y respetar estrictamente la documentación aprobada en `documentation/`:
-- `documentation/PROJECT.md` — Visión general y alcance del MVP.
-- `documentation/REQUERIMIENTOS.md` — Requisitos funcionales, no funcionales y criterios de aceptación.
-- `documentation/ARQUITECTURA.md` — Estructura de carpetas, modelos de datos, buscador y procesamiento.
-- `documentation/DISEÑO_SISTEMA.md` — Tokens de color (tema oscuro `#060B14` + azul piscina `#00D4FF`), tipografía, dinamismo y componentes.
-- `documentation/ROADMAP.md` — Orden secuencial de las fases de implementación.
-- `documentation/CONTRIBUCON.md` — Convenciones de nomenclatura, TypeScript, Git y definición de terminado.
+- **Framework:** Astro (generación estática `output: "static"` por defecto).
+- **Interactividad:** React (únicamente mediante arquitectura de *Astro Islands* cuando exista interactividad real).
+- **Estilos:** Tailwind CSS v4 (`@tailwindcss/vite`) + tokens CSS personalizados en `src/styles/global.css`.
+- **Contenido:** Astro Content Collections (Markdown / MDX con esquemas estrictos en Zod).
+- **SEO:** `@astrojs/sitemap`, metaetiquetas semánticas, Open Graph y datos estructurados.
+- **Gestor de paquetes OBLIGATORIO:** **`pnpm`** (nunca usar `npm` ni `npx`; en Windows se usa `pnpm` para garantizar la resolución correcta de binarios nativos).
 
-**Regla de oro:** Si detectas una contradicción entre una solicitud puntual y los documentos aprobados, detente y pide aclaración al usuario antes de modificar la arquitectura.
-
----
-
-## 3. Reglas y límites estrictos
-
-1. **No tomar decisiones unilaterales de producto o arquitectura:** No cambies el stack (Astro + TypeScript + React + Tailwind CSS), no agregues categorías nuevas, ni instales librerías pesadas sin consultar primero.
-2. **Arquitectura de Islas (Astro):** Mantén las páginas estáticas por defecto. Usa directivas `client:load` o `client:visible` únicamente en componentes React interactivos (las 3 herramientas y el buscador). Nunca conviertas páginas enteras en aplicaciones SPA de React.
-3. **Privacidad 100 % local en herramientas:** Las 3 herramientas del MVP deben procesar todo en el navegador (`JSON.parse`, `HTMLCanvasElement`, `window.crypto.getRandomValues`). Prohibido enviar datos del usuario a servidores externos o almacenarlos sin permiso.
-4. **Fidelidad al Sistema de Diseño (`DISEÑO_SISTEMA.md`):**
-   - Tema oscuro nativo (`--bg-base: #060B14`, `--bg-surface: #0D1524`, `--brand-primary: #00D4FF`).
-   - Prohibido usar fondos blancos o estilos genéricos sin identidad Cyber-Aqua.
-   - Toda animación debe usar únicamente `transform` y `opacity`, respetando `prefers-reduced-motion`.
-   - Mantener los espacios preparados (`MascotSlot`) para la futura mascota de gota digital sin romper el layout.
-5. **Protección de secretos:** Nunca incluyas claves de API, tokens o IDs privados directamente en el código fuente; usa variables de entorno (`import.meta.env.PUBLIC_*`) y verifica que `.env` esté en `.gitignore`.
-6. **Idioma:** Todo texto visible para el usuario final (interfaz, botones, mensajes de error, validaciones, metadatos SEO, página 404) debe estar redactado en **español** correcto y natural.
+### Comandos oficiales
+- Instalar dependencias: `pnpm install`
+- Agregar paquetes: `pnpm add <paquete>` / `pnpm add -D <paquete>`
+- Servidor local de desarrollo: `pnpm run dev`
+- Compilación de producción: `pnpm run build`
+- Vista previa de producción: `pnpm run preview`
 
 ---
 
-## 4. Estructura de carpetas que debes respetar
+## 2. Principios de Arquitectura y Rendimiento
 
-Al implementar, sigue exactamente la organización definida en `documentation/ARQUITECTURA.md`:
-- `src/components/layout/` → `BaseLayout`, `Navbar`, `Footer`, `SeoHead`
-- `src/components/blog/` → `ArticleCard`, `CategoryBadge`, `TableOfContents`
-- `src/components/tools/` → `ToolCard`, `ToolWorkspace`, `PrivacyBadge`
-- `src/components/search/` → `SearchModal` / `SearchBar` (React)
-- `src/tools/json-formatter/` → Módulo autocontenido del Formateador JSON
-- `src/tools/image-compressor/` → Módulo autocontenido del Compresor de Imágenes
-- `src/tools/password-generator/` → Módulo autocontenido del Generador de Contraseñas
-- `src/content/config.ts` y `src/content/blog/<categoria>/` → Colecciones tipadas con Zod
-- `src/data/` → `categories.ts`, `tools.ts` (registro maestro), `navigation.ts`
-- `src/pages/` → Rutas limpias en español (`index.astro`, `blog/...`, `herramientas/...`, `buscar.astro`, `sobre-nosotros.astro`, `contacto.astro`, `privacidad.astro`, `search-index.json.ts`, `404.astro`)
-
----
-
-## 5. Flujo de trabajo por tarea
-
-Cuando recibas una orden de implementación:
-1. **Lee los archivos involucrados** y verifica las especificaciones en `documentation/`.
-2. **Implementa de forma modular y incremental**, explicando brevemente qué archivos creaste o modificaste.
-3. **Verifica la compilación y tipos** ejecutando `npm run build` (o `npx astro check`) tras cada bloque importante para garantizar cero errores de TypeScript o Astro.
-4. **No des por terminada una fase** sin confirmar que cumple los criterios de aceptación de `REQUERIMIENTOS.md` y la lista de verificación de `CONTRIBUCION.md`.
+1. **Zero-JS por defecto:** Toda página, layout, tarjeta informativa, cabecera, pie de página y artículo editorial debe construirse como componente `.astro` estático sin JavaScript en el cliente.
+2. **Islas de React estrictas:** Usa `.tsx` únicamente para herramientas interactivas, buscadores dinámicos, simuladores o playgrounds de código. Usa siempre directivas de hidratación adecuadas (`client:visible` o `client:idle`; evita `client:load` salvo que sea imprescindible en el primer pantallazo).
+3. **Separación de responsabilidades:**
+   - `src/layouts/` — Plantillas base (`BaseLayout.astro`, `ArticleLayout.astro`, `ToolLayout.astro`).
+   - `src/components/` — Componentes UI reutilizables organizados por dominio (`ui/`, `layout/`, `editorial/`, `tools/`).
+   - `src/content/` — Colecciones de contenido editorial y configuración (`config.ts`).
+   - `src/tools/` — Lógica pura y componentes interactivos de las herramientas de CodeSplash.
+   - `src/data/` — Catálogos estáticos, navegación, metadatos de herramientas y taxonomías.
+   - `src/lib/` — Utilidades puras, formateadores y helpers de TypeScript.
+   - `src/styles/` — Estilos globales y tokens del sistema de diseño (`global.css`).
+4. **TypeScript estricto:** Todo archivo `.ts` y `.tsx` debe estar correctamente tipado; evita `any`.
 
 ---
 
-**Fin del documento --- Instrucciones Operativas para Claude Code (CLAUDE.md)**
+## 3. Sistema de Diseño ("Cyber-Aqua") y UI
+
+- Respeta fielmente la paleta, contrastes y jerarquía tipográfica definidas en `Documentacion/DISEÑO_SISTEMA.md` y `Documentacion/UI.md`.
+- **Estética:** Oscura de alto contraste, limpia, técnica y moderna (*Cyber-Aqua*), con acentos cian/aguamarina controlados para llamadas a la acción, estados activos y resaltado técnico.
+- **Accesibilidad:** HTML5 semántico (`<header>`, `<main>`, `<nav>`, `<article>`, `<section>`, `<footer>`), navegación por teclado, estados `:focus-visible` claros y contraste WCAG AA mínimo.
+- **Responsive:** Diseño *mobile-first* probado desde `360px` hasta pantallas de escritorio amplias.
+
+---
+
+## 4. Convenciones de Código y Git
+
+- **Idioma:** Todo el contenido visible para el usuario, textos de interfaz, metadatos SEO y mensajes de commit deben redactarse en **español** neutro y claro. Los nombres de variables, funciones, tipos y componentes en código deben escribirse en **inglés** siguiendo `PascalCase` para componentes (`ArticleCard.astro`, `CodePlayground.tsx`) y `camelCase` / `kebab-case` según corresponda en utilidades y rutas.
+- **Commits:** Usa Conventional Commits en español (`feat:`, `fix:`, `docs:`, `style:`, `refactor:`, `chore:`).
+- **Verificación obligatoria:** Antes de dar por terminada cualquier tarea, verifica que `pnpm run build` compile sin errores de TypeScript ni de Astro.
