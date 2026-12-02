@@ -39,9 +39,9 @@ Pequeñas herramientas que se usan a diario:
 
 En CodeSplash desarrollamos nuestras propias utilidades con una premisa: **todo se procesa en tu navegador**, sin subir tus archivos ni tus datos a ningún servidor. Por ahora puedes usar:
 
-- [**Formateador y Validador JSON**](/herramientas/formateador-json): formatea, minifica y valida JSON, y señala la línea y la columna exactas de cada error.
-- [**Compresor y Redimensionador de Imágenes**](/herramientas/compresor-imagenes): reduce el peso de JPG, PNG y WebP, convierte entre formatos, cambia dimensiones y elimina los metadatos de ubicación.
-- [**Generador de Contraseñas Seguras**](/herramientas/generador-contrasenas): crea contraseñas aleatorias con el generador criptográfico del navegador y muestra su entropía.
+- [**Formateador y Validador JSON**](/herramientas/formateador-json/): formatea, minifica y valida JSON, y señala la línea y la columna exactas de cada error.
+- [**Compresor y Redimensionador de Imágenes**](/herramientas/compresor-imagenes/): reduce el peso de JPG, PNG y WebP, convierte entre formatos, cambia dimensiones y elimina los metadatos de ubicación.
+- [**Generador de Contraseñas Seguras**](/herramientas/generador-contrasenas/): crea contraseñas aleatorias con el generador criptográfico del navegador y muestra su entropía.
 
 ## Diseño e imágenes
 
@@ -76,7 +76,7 @@ Muchas plataformas educativas gratuitas funcionan también como herramientas:
 - **Khan Academy:** matemáticas, ciencias e introducción a la programación.
 - **CS50:** el curso introductorio de ciencias de la computación de Harvard, gratuito.
 
-Si quieres una guía más detallada sobre cómo practicar, consulta nuestros [tips para programadores principiantes](/blog/tips-para-programadores-principiantes).
+Si quieres una guía más detallada sobre cómo practicar, consulta nuestros [tips para programadores principiantes](/blog/tips-para-programadores-principiantes/).
 
 ## Privacidad: cómo usar herramientas online con seguridad
 
@@ -97,4 +97,4 @@ Antes de pegar o subir información, aplica estas pautas:
 
 Con un navegador puedes programar, probar expresiones regulares, diseñar interfaces, crear diagramas, optimizar imágenes y organizar tus estudios sin instalar nada. La clave es elegir herramientas fiables y fijarte en **dónde se procesan tus datos**, priorizando las que trabajan directamente en tu navegador.
 
-Guarda en marcadores las tres o cuatro herramientas que más encajen con lo que haces ahora mismo y pruébalas en tu próximo proyecto. Si quieres montar también un buen entorno local, repasa [el software esencial de todo programador](/blog/software-esencial-para-programadores).
+Guarda en marcadores las tres o cuatro herramientas que más encajen con lo que haces ahora mismo y pruébalas en tu próximo proyecto. Si quieres montar también un buen entorno local, repasa [el software esencial de todo programador](/blog/software-esencial-para-programadores/).

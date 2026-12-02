@@ -7,7 +7,7 @@ import { getToolUrl, tools } from '../data/tools';
 
 const suggestions = [
   ...tools.map((tool) => ({ label: tool.shortName, href: getToolUrl(tool) })),
-  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}` })),
+  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}/` })),
 ];
 ---
 

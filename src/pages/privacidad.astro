@@ -1,10 +1,12 @@
 ---
 /**
  * Política de privacidad y aviso legal (RF-31).
- * IMPORTANTE: actualizar cuando se active analítica (Fase 8), publicidad o afiliados (Fase 11).
+ * La sección de analítica se adapta sola a la configuración de src/data/analytics.ts.
+ * IMPORTANTE: actualizar cuando se active publicidad o afiliados (Fase 11).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
+import { analytics } from '../data/analytics';
 import { site } from '../data/site';
 import { formatDate, toIsoDate } from '../lib/format';
 
@@ -27,7 +29,7 @@ const lastUpdated = new Date('2026-12-01');
       <p>
         {site.name} es un proyecto creado y gestionado por <strong>{site.author}</strong>, responsable del sitio web y del
         tratamiento de los datos descritos en esta política. Puedes ponerte en contacto a través de la
-        <a href="/contacto">página de contacto</a>.
+        <a href="/contacto/">página de contacto</a>.
       </p>
 
       <h2>1. Herramientas digitales: procesamiento 100 % local</h2>
@@ -38,11 +40,30 @@ const lastUpdated = new Date('2026-12-01');
       </p>
 
       <h2>2. Cookies y analítica</h2>
-      <p>
-        Actualmente {site.name} no utiliza cookies propias ni de terceros con fines de seguimiento o publicidad, ni
-        herramientas de analítica. Si en el futuro incorporamos analítica web respetuosa con la privacidad o publicidad,
-        actualizaremos esta política antes de activarlas e informaremos de forma clara sobre las opciones disponibles.
-      </p>
+      {
+        analytics ? (
+          <>
+            <p>
+              {site.name} no utiliza cookies propias ni de terceros con fines de seguimiento o publicidad. Para saber qué
+              contenidos resultan útiles y mejorar el sitio, usamos <strong>{analytics.label}</strong>, un servicio de
+              analítica web <strong>sin cookies</strong> que no almacena información en tu dispositivo ni crea perfiles
+              para seguirte entre sitios web.
+            </p>
+            <p>
+              Solo recogemos estadísticas agregadas y anónimas: páginas visitadas, sitio de procedencia, país aproximado y
+              tipo de dispositivo y navegador. No recogemos tu nombre, tu correo ni ningún otro dato que te identifique,
+              y nunca registramos lo que haces dentro de las herramientas.
+            </p>
+          </>
+        ) : (
+          <p>
+            Actualmente {site.name} no utiliza cookies propias ni de terceros con fines de seguimiento o publicidad, ni
+            herramientas de analítica. Si en el futuro incorporamos analítica web respetuosa con la privacidad o
+            publicidad, actualizaremos esta política antes de activarlas e informaremos de forma clara sobre las opciones
+            disponibles.
+          </p>
+        )
+      }
 
       <h2>3. Formulario de contacto</h2>
       <p>
@@ -61,7 +82,7 @@ const lastUpdated = new Date('2026-12-01');
       <h2>5. Tus derechos</h2>
       <p>
         Puedes solicitar en cualquier momento el acceso, la rectificación o la eliminación de los datos que nos hayas
-        facilitado mediante el formulario de contacto, escribiéndonos desde la <a href="/contacto">página de contacto</a>.
+        facilitado mediante el formulario de contacto, escribiéndonos desde la <a href="/contacto/">página de contacto</a>.
       </p>
 
       <h2>6. Condiciones de uso</h2>

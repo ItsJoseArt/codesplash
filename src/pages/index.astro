@@ -8,7 +8,9 @@ import ToolCard from '../components/tools/ToolCard.astro';
 import ArticleGrid from '../components/editorial/ArticleGrid.astro';
 import { categoryList } from '../data/categories';
 import { tools } from '../data/tools';
+import JsonLd from '../components/seo/JsonLd.astro';
 import { getPosts } from '../lib/content';
+import { graph, organizationSchema, websiteSchema } from '../lib/structured-data';
 
 const posts = await getPosts();
 const featured = posts.filter((p) => p.data.featured);
@@ -16,6 +18,8 @@ const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
 ---
 
 <BaseLayout>
+  <JsonLd slot="head" data={graph(websiteSchema(Astro.site!), organizationSchema(Astro.site!))} />
+
   <!-- Hero -->
   <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
     <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_auto]">
@@ -35,8 +39,8 @@ const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
           y privadas. Sin registros, sin instalaciones.
         </p>
         <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
-          <ButtonLink href="/blog" variant="secondary">Ir al blog</ButtonLink>
+          <ButtonLink href="/herramientas/">Ver herramientas</ButtonLink>
+          <ButtonLink href="/blog/" variant="secondary">Ir al blog</ButtonLink>
         </div>
       </div>
       <!-- Reservado para la mascota "Gota Digital" (Fase 11) -->
@@ -55,7 +59,7 @@ const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
         <h2 id="herramientas">Herramientas gratuitas</h2>
         <p class="mt-2 text-secondary">Funcionan 100 % en tu navegador: tus archivos nunca salen de tu equipo.</p>
       </div>
-      <a href="/herramientas" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
+      <a href="/herramientas/" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
         Ver todas <Icon name="arrowRight" class="h-4 w-4" />
       </a>
     </div>
@@ -79,7 +83,7 @@ const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
             <h2 id="articulos">Aprende algo nuevo hoy</h2>
             <p class="mt-2 text-secondary">Guías y artículos prácticos, explicados paso a paso.</p>
           </div>
-          <a href="/blog" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
+          <a href="/blog/" class="flex items-center gap-1 text-sm font-semibold text-brand hover:text-brand-hover">
             Ir al blog <Icon name="arrowRight" class="h-4 w-4" />
           </a>
         </div>
@@ -99,7 +103,7 @@ const highlighted = (featured.length >= 3 ? featured : posts).slice(0, 3);
           categoryList.map((cat) => (
             <li>
               <a
-                href={`/blog/${cat.slug}`}
+                href={`/blog/${cat.slug}/`}
                 class="group flex h-full items-start gap-4 rounded-2xl border border-subtle bg-surface p-5 transition-[border-color,transform] duration-[250ms] ease-splash hover:-translate-y-[3px] hover:border-active"
               >
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-muted text-brand" aria-hidden="true">

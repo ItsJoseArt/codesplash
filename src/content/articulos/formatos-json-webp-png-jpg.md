@@ -68,7 +68,7 @@ Por eso muchas APIs envían los identificadores grandes como cadenas de texto.
 
 El mismo JSON puede escribirse **formateado** (con saltos de línea e indentación, fácil de leer) o **minificado** (todo en una línea, sin espacios, más ligero para transmitir). Los datos son idénticos; solo cambia el tamaño y la legibilidad.
 
-> Con nuestro [Formateador y Validador JSON](/herramientas/formateador-json) puedes pasar de un formato a otro, ver cuánto ahorras al minificar y localizar la línea y la columna exactas de cualquier error de sintaxis. Todo ocurre en tu navegador, así que tus datos no salen de tu equipo.
+> Con nuestro [Formateador y Validador JSON](/herramientas/formateador-json/) puedes pasar de un formato a otro, ver cuánto ahorras al minificar y localizar la línea y la columna exactas de cualquier error de sintaxis. Todo ocurre en tu navegador, así que tus datos no salen de tu equipo.
 
 ## Cómo se representa una imagen digital
 
@@ -145,7 +145,7 @@ El formato es solo una parte. Para que una imagen pese lo mínimo:
 - **Usa atributos de carga diferida** (`loading="lazy"`) y define siempre `width` y `height` en HTML para evitar saltos en el diseño.
 - **Sirve versiones según la pantalla** con el atributo `srcset`.
 
-> Nuestro [Compresor y Redimensionador de Imágenes](/herramientas/compresor-imagenes) aplica todo esto desde el navegador: convierte entre JPG, PNG y WebP, ajusta la calidad y las dimensiones, elimina los metadatos EXIF y GPS, y te muestra una comparativa antes/después. Tus imágenes no se suben a ningún servidor.
+> Nuestro [Compresor y Redimensionador de Imágenes](/herramientas/compresor-imagenes/) aplica todo esto desde el navegador: convierte entre JPG, PNG y WebP, ajusta la calidad y las dimensiones, elimina los metadatos EXIF y GPS, y te muestra una comparativa antes/después. Tus imágenes no se suben a ningún servidor.
 
 ## Errores comunes
 
@@ -162,4 +162,4 @@ El formato es solo una parte. Para que una imagen pese lo mínimo:
 
 **JSON** es el formato universal para intercambiar datos: sencillo, legible y estricto con su sintaxis. En imágenes, **JPG** sigue siendo útil para fotos con máxima compatibilidad, **PNG** brilla en gráficos y capturas sin pérdida, y **WebP** (junto con AVIF) es la mejor opción general para la web moderna. Pero la mayor optimización siempre es **redimensionar** al tamaño real.
 
-Revisa las imágenes de tu próximo proyecto o de tu web actual: es muy probable que puedas reducir su peso a la mitad sin que nadie note la diferencia. Y si buscas más utilidades de este tipo, descubre nuestra selección de [herramientas gratuitas online para estudiantes y desarrolladores](/blog/herramientas-gratuitas-online).
+Revisa las imágenes de tu próximo proyecto o de tu web actual: es muy probable que puedas reducir su peso a la mitad sin que nadie note la diferencia. Y si buscas más utilidades de este tipo, descubre nuestra selección de [herramientas gratuitas online para estudiantes y desarrolladores](/blog/herramientas-gratuitas-online/).

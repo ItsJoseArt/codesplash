@@ -123,4 +123,4 @@ Las baterías de iones de litio se degradan con el tiempo y con los ciclos de ca
 
 Para elegir bien un smartphone: valora el **SoC** por su gama, su generación y su rendimiento sostenido; prioriza una pantalla **OLED** con **refresco alto** y buen brillo real; y juzga la **batería** por pruebas de autonomía, no solo por sus mAh. Y no olvides los **años de actualizaciones**, que marcan la vida útil del teléfono.
 
-La próxima vez que veas una ficha técnica, céntrate en estos puntos. Y una vez elegido tu móvil, protégelo bien: continúa con nuestra guía de [seguridad en smartphones](/blog/seguridad-en-smartphones). Si te interesa la memoria, repasa también [cómo funcionan la RAM y el almacenamiento en Android e iOS](/blog/ram-y-almacenamiento-en-moviles).
+La próxima vez que veas una ficha técnica, céntrate en estos puntos. Y una vez elegido tu móvil, protégelo bien: continúa con nuestra guía de [seguridad en smartphones](/blog/seguridad-en-smartphones/). Si te interesa la memoria, repasa también [cómo funcionan la RAM y el almacenamiento en Android e iOS](/blog/ram-y-almacenamiento-en-moviles/).

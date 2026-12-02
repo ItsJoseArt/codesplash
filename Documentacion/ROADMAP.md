@@ -28,9 +28,9 @@ El desarrollo se divide en **tres grandes horizontes**:
 | **Fase 3** | Diseño UX/UI y flujos de pantalla | Alta | Fases 1 y 2 | Completada |
 | **Fase 4** | Preparación del entorno de desarrollo | Crítica | Fases 1, 2 y 3 | Completada |
 | **Fase 5** | Implementación de la estructura base (Blog + Core) | Crítica | Fase 4 | Completada |
-| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | **En revisión** (3 de 3 implementadas, pendiente de prueba en navegador) |
+| **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | Completada (verificadas en navegador con 46 pruebas automatizadas) |
 | **Fase 7** | Redacción y carga de los 15 artículos iniciales | Alta | Fases 2 y 5 | **En revisión** (15 de 15 redactados, pendiente de revisión editorial e imágenes de portada) |
-| **Fase 8** | SEO técnico, analítica y rendimiento | Alta | Fases 6 y 7 | Pendiente |
+| **Fase 8** | SEO técnico, analítica y rendimiento | Alta | Fases 6 y 7 | Completada (Lighthouse 100 en las 4 categorías; analítica lista para activar) |
 | **Fase 9** | Pruebas y control de calidad (QA) | Crítica | Fase 8 | Pendiente |
 | **Fase 10** | Publicación en Netlify y Search Console | Crítica | Fase 9 | Pendiente |
 | **Fase 11** | Escalabilidad de herramientas, mascota y monetización | Media | Fase 10 | Futuro |
@@ -111,6 +111,7 @@ El desarrollo se divide en **tres grandes horizontes**:
   3. Configurar analítica web respetuosa con la privacidad mediante variables de entorno.
   4. Auditar rendimiento y accesibilidad en Lighthouse (objetivo > 90 en todas las métricas).
 - **Criterio de salida:** Sitio optimizado, rastreable y auditado antes de salir a producción.
+- **Estado:** `SeoHead.astro`, JSON-LD (`WebSite`, `Organization`, `TechArticle`, `WebApplication`, `BreadcrumbList`), RSS, `robots.txt` dinámico, URL del sitio configurable, barra final en todas las URL y analítica sin cookies activable por variables de entorno (`.env.example`). Lighthouse: 100/100/100/100 en móvil y escritorio. Pendiente al publicar: elegir proveedor de analítica y añadir el código de verificación de Search Console en Netlify.
 
 ### Fase 9 --- Pruebas y control de calidad (QA)
 - **Hitos:** Ejecutar checklist completo de QA: responsive (360px a 1440px+), buscador, casos límite en las 3 herramientas (archivos pesados, JSON corrupto, formatos inválidos), navegación por teclado y consola limpia.

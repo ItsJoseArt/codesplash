@@ -9,8 +9,8 @@ interface Props {
 const { current } = Astro.props;
 
 const items = [
-  { label: 'Todo', href: '/blog', active: current === undefined },
-  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}`, active: current === cat.slug })),
+  { label: 'Todo', href: '/blog/', active: current === undefined },
+  ...categoryList.map((cat) => ({ label: cat.name, href: `/blog/${cat.slug}/`, active: current === cat.slug })),
 ];
 ---
 

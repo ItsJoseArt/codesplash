@@ -66,7 +66,7 @@ Hay dos estrategias sólidas:
 
 Lo importante en ambos casos es que **el azar lo ponga una máquina o un dado, no tu cabeza**.
 
-> Si necesitas una contraseña segura ahora mismo, prueba nuestro [Generador de Contraseñas](/herramientas/generador-contrasenas). Usa el generador criptográfico del navegador, calcula la entropía en tiempo real y no envía nada a ningún servidor.
+> Si necesitas una contraseña segura ahora mismo, prueba nuestro [Generador de Contraseñas](/herramientas/generador-contrasenas/). Usa el generador criptográfico del navegador, calcula la entropía en tiempo real y no envía nada a ningún servidor.
 
 ## Usa un gestor de contraseñas
 
@@ -128,4 +128,4 @@ Cada vez más servicios las admiten. Si un sitio importante te ofrece crear una,
 
 La seguridad de tus cuentas se apoya en tres pilares: **contraseñas largas, aleatorias y únicas**, un **gestor** que las recuerde por ti y un **segundo factor** que te proteja incluso si una contraseña se filtra. La entropía te ayuda a entender por qué la longitud y el azar importan más que los trucos con símbolos.
 
-Dedica hoy diez minutos a activar la verificación en dos pasos en tu correo principal: es la acción con mayor impacto que puedes tomar. Y si quieres llevar esta protección también a tu teléfono, continúa con nuestra guía de [seguridad en smartphones](/blog/seguridad-en-smartphones).
+Dedica hoy diez minutos a activar la verificación en dos pasos en tu correo principal: es la acción con mayor impacto que puedes tomar. Y si quieres llevar esta protección también a tu teléfono, continúa con nuestra guía de [seguridad en smartphones](/blog/seguridad-en-smartphones/).

@@ -33,7 +33,7 @@ export async function getPostsByCategory(category: CategorySlug): Promise<Post[]
 }
 
 export function getPostUrl(post: Post): string {
-  return `/blog/${post.id}`;
+  return `/blog/${post.id}/`;
 }
 
 /** Lecciones de la misma serie ordenadas por seriesOrder. */

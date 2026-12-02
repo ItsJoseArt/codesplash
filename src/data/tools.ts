@@ -135,5 +135,5 @@ export function getToolsByFamily(family: ToolFamilySlug): Tool[] {
 }
 
 export function getToolUrl(tool: Pick<Tool, 'slug'>): string {
-  return `/herramientas/${tool.slug}`;
+  return `/herramientas/${tool.slug}/`;
 }

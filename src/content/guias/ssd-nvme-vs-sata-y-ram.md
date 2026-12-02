@@ -116,4 +116,4 @@ Si tienes un presupuesto ajustado, este orden de prioridades suele dar el mejor 
 
 Para elegir bien: cualquier SSD supera de largo a un disco duro; NVMe PCIe 3.0 o 4.0 ofrece la mejor relación calidad-precio; la capacidad importa más que la velocidad máxima; y en RAM, primero la cantidad, luego el doble canal y por último la velocidad.
 
-Con esta lección completas la **Ruta Hardware Desde Cero**: ya sabes qué hace cada componente, cómo montar un PC, cómo diagnosticar sus fallos y cómo elegir las piezas con criterio. Un buen siguiente paso es aprender a proteger lo que guardas en él: echa un vistazo a nuestra guía sobre [cómo proteger tus cuentas y contraseñas](/blog/proteger-cuentas-y-contrasenas).
+Con esta lección completas la **Ruta Hardware Desde Cero**: ya sabes qué hace cada componente, cómo montar un PC, cómo diagnosticar sus fallos y cómo elegir las piezas con criterio. Un buen siguiente paso es aprender a proteger lo que guardas en él: echa un vistazo a nuestra guía sobre [cómo proteger tus cuentas y contraseñas](/blog/proteger-cuentas-y-contrasenas/).

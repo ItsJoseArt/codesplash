@@ -115,7 +115,7 @@ Si trabajas con backend o consumes APIs, necesitarás:
 
 Las APIs suelen responder en **JSON**. Para leer respuestas largas o encontrar un error de sintaxis, un formateador te ahorra mucho tiempo.
 
-> Puedes pegar cualquier JSON en nuestro [Formateador y Validador JSON](/herramientas/formateador-json): lo indenta, lo minifica y te señala la línea y la columna exactas de cualquier error, sin enviar tus datos a ningún servidor.
+> Puedes pegar cualquier JSON en nuestro [Formateador y Validador JSON](/herramientas/formateador-json/): lo indenta, lo minifica y te señala la línea y la columna exactas de cualquier error, sin enviar tus datos a ningún servidor.
 
 ## 7. Contenedores y entornos reproducibles
 
@@ -159,4 +159,4 @@ Ve añadiendo el resto cuando un problema real te lo pida.
 
 El entorno esencial de un programador se apoya en un **editor de código**, la **terminal**, **Git**, el **gestor de paquetes** de su lenguaje y las **herramientas de desarrollo del navegador**. Lo demás (clientes de API, Docker, utilidades) se incorpora a medida que lo necesitas.
 
-Elige hoy tu editor, configura Git y haz tu primer commit. Y si trabajas con datos o con webs, te será útil entender bien los formatos con los que te cruzarás a diario: continúa con nuestra [guía técnica de JSON, WebP, PNG y JPG](/blog/formatos-json-webp-png-jpg).
+Elige hoy tu editor, configura Git y haz tu primer commit. Y si trabajas con datos o con webs, te será útil entender bien los formatos con los que te cruzarás a diario: continúa con nuestra [guía técnica de JSON, WebP, PNG y JPG](/blog/formatos-json-webp-png-jpg/).

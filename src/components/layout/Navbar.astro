@@ -6,11 +6,14 @@
 import { mainNav, searchLink } from '../../data/navigation';
 import { site } from '../../data/site';
 
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+/** Rutas comparadas sin barra final: "/blog/" y "/blog" son la misma sección. */
+const trim = (path: string): string => path.replace(/\/+$/, '') || '/';
+const currentPath = trim(Astro.url.pathname);
 
 function isActive(href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const target = trim(href);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target || currentPath.startsWith(`${target}/`);
 }
 ---
 
@@ -117,7 +120,7 @@ function isActive(href: string): boolean {
       e.preventDefault();
       var input = document.querySelector('input[name="q"]');
       if (input) input.focus();
-      else window.location.href = '/buscar';
+      else window.location.href = '/buscar/';
     }
   });
 </script>

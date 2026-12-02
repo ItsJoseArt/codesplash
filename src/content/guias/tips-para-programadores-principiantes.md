@@ -144,4 +144,4 @@ Cada plataforma tiene un enfoque distinto. Elige según tu momento:
 
 Progresar como programador depende de hábitos sencillos: practicar a diario, construir proyectos propios, leer los errores con calma, pedir ayuda bien formulada y usar la IA como tutor, no como atajo. Las plataformas de práctica te darán retos para cada etapa.
 
-Con esta lección completas la serie **Aprende a Programar**. Ya tienes la ruta, los fundamentos, tu primer proyecto y las estrategias para seguir avanzando. El siguiente paso natural es preparar un buen entorno de trabajo: descubre [el software esencial de todo programador](/blog/software-esencial-para-programadores).
+Con esta lección completas la serie **Aprende a Programar**. Ya tienes la ruta, los fundamentos, tu primer proyecto y las estrategias para seguir avanzando. El siguiente paso natural es preparar un buen entorno de trabajo: descubre [el software esencial de todo programador](/blog/software-esencial-para-programadores/).

@@ -36,7 +36,8 @@
   /* Texto */
   --text-primary: #f1f5f9;
   --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  /* #8190a5: contraste AA (≥ 4,5:1) sobre canvas, surface y surface-elevated. */
+  --text-muted: #8190a5;
   --text-on-brand: #04101d;
 
   /* Bordes */
@@ -163,6 +164,12 @@
     font-family: var(--font-mono-family);
     font-size: 0.9rem;
     line-height: 1.6;
+  }
+
+  /* Fondo de la marca en lugar del gris del tema Shiki: integra los bloques en
+     Cyber-Aqua y sube el contraste de los comentarios por encima de 4,5:1. */
+  & pre.astro-code {
+    background-color: var(--bg-surface) !important;
   }
 
   ::selection {

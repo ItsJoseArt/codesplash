@@ -94,12 +94,12 @@ Para protegerte:
 
 El móvil es la puerta de entrada a tus cuentas, así que su seguridad va ligada a la de estas:
 
-- Usa **contraseñas únicas** con un gestor de contraseñas y activa la **verificación en dos pasos**. Si quieres profundizar, lee nuestra guía sobre [cómo proteger tus cuentas y contraseñas](/blog/proteger-cuentas-y-contrasenas).
+- Usa **contraseñas únicas** con un gestor de contraseñas y activa la **verificación en dos pasos**. Si quieres profundizar, lee nuestra guía sobre [cómo proteger tus cuentas y contraseñas](/blog/proteger-cuentas-y-contrasenas/).
 - Activa las **copias de seguridad** automáticas en la nube para no perder fotos ni datos si el teléfono se pierde o se rompe.
 - **Añade un PIN a tu tarjeta SIM** para que no se pueda usar en otro teléfono. Y si un día tu móvil se queda sin cobertura de forma inexplicable, contacta con tu operadora: podría ser un intento de duplicado de SIM.
 - **Elimina los metadatos de ubicación** de las fotos antes de compartirlas públicamente: pueden revelar dónde vives.
 
-> Si quieres compartir una foto sin revelar dónde se hizo, pásala antes por nuestro [Compresor de Imágenes](/herramientas/compresor-imagenes): al procesarla elimina los metadatos EXIF, incluida la ubicación GPS, y todo ocurre en tu propio navegador.
+> Si quieres compartir una foto sin revelar dónde se hizo, pásala antes por nuestro [Compresor de Imágenes](/herramientas/compresor-imagenes/): al procesarla elimina los metadatos EXIF, incluida la ubicación GPS, y todo ocurre en tu propio navegador.
 
 ## 8. Prepárate por si pierdes el teléfono
 
@@ -138,4 +138,4 @@ Si lo pierdes: localízalo o bloquéalo desde otro dispositivo, cambia las contr
 
 La seguridad de tu móvil se basa en pocas medidas con gran impacto: un **bloqueo robusto**, **actualizaciones al día**, apps de **fuentes oficiales con los permisos justos**, **prudencia con las Wi-Fi públicas y los mensajes inesperados**, y tener **preparada la localización y el borrado remoto** por si lo pierdes.
 
-Repasa ahora la lista de comprobación: en diez minutos puedes tener tu teléfono mucho mejor protegido. Y si quieres entender cómo funciona tu móvil por dentro, continúa con nuestra guía sobre [la RAM y el almacenamiento en Android e iOS](/blog/ram-y-almacenamiento-en-moviles).
+Repasa ahora la lista de comprobación: en diez minutos puedes tener tu teléfono mucho mejor protegido. Y si quieres entender cómo funciona tu móvil por dentro, continúa con nuestra guía sobre [la RAM y el almacenamiento en Android e iOS](/blog/ram-y-almacenamiento-en-moviles/).

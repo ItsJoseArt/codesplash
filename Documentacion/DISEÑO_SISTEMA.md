@@ -43,7 +43,7 @@ CodeSplash adopta una dirección estética **"Cyber-Aqua Tech"**: un diseño osc
 | :--- | :--- | :--- |
 | `--text-primary` | `#F1F5F9` | Títulos y texto principal (contraste > 14:1 sobre `--bg-base`, cumple WCAG AAA). |
 | `--text-secondary` | `#94A3B8` | Extractos, descripciones, metadatos y etiquetas secundarias (cumple WCAG AA). |
-| `--text-muted` | `#64748B` | Placeholders, pies de foto y texto deshabilitado. |
+| `--text-muted` | `#8190A5` | Placeholders, pies de foto y texto deshabilitado. Ajustado en la Fase 8 (antes `#64748B`, 3,8:1) para cumplir WCAG AA (≥ 4,5:1) sobre todas las superficies. |
 | `--text-on-brand` | `#04101D` | Texto oscuro sobre botones `--brand-primary` para garantizar máxima legibilidad. |
 | `--border-subtle` | `rgba(148, 163, 184, 0.14)` | Separadores y bordes en reposo. |
 | `--border-active` | `rgba(0, 212, 255, 0.45)` | Bordes al pasar el cursor (hover) o enfocar (focus) una tarjeta o herramienta. |

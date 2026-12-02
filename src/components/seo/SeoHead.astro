@@ -1,0 +1,81 @@
+---
+/**
+ * Metadatos SEO de cada página (RNF-12): título, descripción, canonical, robots,
+ * Open Graph, Twitter, RSS y verificación de Google Search Console.
+ */
+import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
+import { site } from '../../data/site';
+
+export interface ArticleMeta {
+  published: Date;
+  modified?: Date;
+  section: string;
+  tags: string[];
+}
+
+export interface SeoImage {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  image: SeoImage;
+  type: 'website' | 'article';
+  noindex: boolean;
+  article?: ArticleMeta;
+}
+
+const { title, description, image, type, noindex, article } = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image.src, Astro.site).href;
+const rssUrl = new URL('/rss.xml', Astro.site).href;
+const robots = noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+const verification = PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content={robots} />
+<meta name="author" content={site.author} />
+{verification && <meta name="google-site-verification" content={verification} />}
+
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href={rssUrl} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={image.alt} />
+{image.width && <meta property="og:image:width" content={String(image.width)} />}
+{image.height && <meta property="og:image:height" content={String(image.height)} />}
+{
+  article && (
+    <>
+      <meta property="article:published_time" content={article.published.toISOString()} />
+      <meta property="article:modified_time" content={(article.modified ?? article.published).toISOString()} />
+      <meta property="article:author" content={site.author} />
+      <meta property="article:section" content={article.section} />
+      {article.tags.map((tag) => (
+        <meta property="article:tag" content={tag} />
+      ))}
+    </>
+  )
+}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={image.alt} />

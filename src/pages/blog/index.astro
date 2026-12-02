@@ -37,7 +37,7 @@ const countByCategory = Object.fromEntries(
         categoryList.map((cat) => (
           <li>
             <a
-              href={`/blog/${cat.slug}`}
+              href={`/blog/${cat.slug}/`}
               class="group flex h-full flex-col rounded-2xl border border-subtle bg-surface p-5 transition-[border-color,transform] duration-[250ms] ease-splash hover:-translate-y-[3px] hover:border-active"
             >
               <span class="flex items-center justify-between">
@@ -69,7 +69,7 @@ const countByCategory = Object.fromEntries(
             title="Los primeros artículos están en camino"
             description="Estamos preparando las rutas de Hardware desde cero y Aprende a programar. Mientras tanto, prueba nuestras herramientas gratuitas."
           >
-            <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
+            <ButtonLink href="/herramientas/">Ver herramientas</ButtonLink>
           </EmptyState>
         )
       }

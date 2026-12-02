@@ -1,0 +1,40 @@
+---
+/**
+ * Script de analítica sin cookies, solo en compilaciones de producción y solo
+ * si las variables de entorno lo activan (ver src/data/analytics.ts y .env.example).
+ */
+import { analytics } from '../../data/analytics';
+
+const config = import.meta.env.PROD ? analytics : null;
+---
+
+{
+  config?.provider === 'cloudflare' && (
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon={JSON.stringify({ token: config.id })}
+    />
+  )
+}
+{
+  config?.provider === 'plausible' && (
+    <script is:inline defer data-domain={config.id} src={config.src ?? 'https://plausible.io/js/script.js'} />
+  )
+}
+{
+  config?.provider === 'umami' && (
+    <script is:inline defer data-website-id={config.id} src={config.src ?? 'https://cloud.umami.is/script.js'} />
+  )
+}
+{
+  config?.provider === 'goatcounter' && (
+    <script
+      is:inline
+      async
+      data-goatcounter={`https://${config.id}.goatcounter.com/count`}
+      src="https://gc.zgo.at/count.js"
+    />
+  )
+}

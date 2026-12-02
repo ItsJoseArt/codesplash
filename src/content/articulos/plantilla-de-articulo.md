@@ -56,4 +56,4 @@ console.log(sumar(2, 3)); // 5
 
 ## Resumen y siguiente paso
 
-Cierra con un resumen práctico e invita al lector a aplicar lo aprendido o a continuar con la siguiente lección. Si encaja de forma natural, recomienda una herramienta, por ejemplo el [Formateador JSON](/herramientas/formateador-json).
+Cierra con un resumen práctico e invita al lector a aplicar lo aprendido o a continuar con la siguiente lección. Si encaja de forma natural, recomienda una herramienta, por ejemplo el [Formateador JSON](/herramientas/formateador-json/).

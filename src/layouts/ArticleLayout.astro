@@ -12,7 +12,9 @@ import ArticleGrid from '../components/editorial/ArticleGrid.astro';
 import SeriesNav from '../components/editorial/SeriesNav.astro';
 import TableOfContents from '../components/editorial/TableOfContents.astro';
 import { categories } from '../data/categories';
+import JsonLd from '../components/seo/JsonLd.astro';
 import { site } from '../data/site';
+import { breadcrumbSchema, graph, techArticleSchema } from '../lib/structured-data';
 import { getRelatedPosts, getSeriesPosts, type Post } from '../lib/content';
 import { formatDate, readingTime, toIsoDate } from '../lib/format';
 
@@ -29,30 +31,54 @@ const minutes = readingTime(post.body);
 const seriesPosts = series ? await getSeriesPosts(series) : [];
 const related = await getRelatedPosts(post);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'TechArticle',
-  headline: title,
-  description,
-  inLanguage: site.lang,
-  datePublished: pubDate.toISOString(),
-  dateModified: (updatedDate ?? pubDate).toISOString(),
-  articleSection: cat.name,
-  keywords: post.data.tags.join(', ') || undefined,
-  publisher: { '@type': 'Organization', name: site.name },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(),
-};
+const path = Astro.url.pathname;
+
+const jsonLd = graph(
+  techArticleSchema(
+    {
+      title,
+      description,
+      path,
+      section: cat.name,
+      tags: post.data.tags,
+      published: pubDate,
+      modified: updatedDate,
+      image: heroImage?.src,
+    },
+    Astro.site!,
+  ),
+  breadcrumbSchema(
+    [
+      { name: 'Inicio', path: '/' },
+      { name: 'Blog', path: '/blog/' },
+      { name: cat.name, path: `/blog/${cat.slug}/` },
+      { name: title, path },
+    ],
+    Astro.site!,
+  ),
+);
+
+const seoImage = heroImage
+  ? { src: heroImage.src, alt: heroImageAlt ?? title, width: heroImage.width, height: heroImage.height }
+  : undefined;
 ---
 
-<BaseLayout title={title} description={description} type="article" image={heroImage?.src} noindex={draft}>
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<BaseLayout
+  title={title}
+  description={description}
+  type="article"
+  image={seoImage}
+  noindex={draft}
+  article={{ published: pubDate, modified: updatedDate, section: cat.name, tags: post.data.tags }}
+>
+  <JsonLd slot="head" data={jsonLd} />
 
   <article class="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 md:pt-14 lg:px-8">
     <nav aria-label="Ruta de navegación" class="text-sm text-muted">
       <ol class="flex flex-wrap items-center gap-1.5">
-        <li><a href="/blog" class="hover:text-brand">Blog</a></li>
+        <li><a href="/blog/" class="hover:text-brand">Blog</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href={`/blog/${cat.slug}`} class="hover:text-brand">{cat.name}</a></li>
+        <li><a href={`/blog/${cat.slug}/`} class="hover:text-brand">{cat.name}</a></li>
       </ol>
     </nav>
 
@@ -64,6 +90,9 @@ const jsonLd = {
       <h1 class="mt-5">{title}</h1>
       <p class="mt-5 text-lg leading-relaxed text-secondary">{description}</p>
       <p class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
+        <span>
+          Por <a href="/sobre-nosotros/" class="font-medium text-secondary hover:text-brand">{site.author}</a>
+        </span>
         <span class="flex items-center gap-1.5">
           <Icon name="calendar" class="h-4 w-4" />
           <time datetime={toIsoDate(pubDate)}>{formatDate(pubDate)}</time>

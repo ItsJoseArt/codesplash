@@ -41,7 +41,8 @@ const title = page.currentPage > 1 ? `${category.name} (página ${page.currentPa
     </div>
   </PageHeader>
 
-  <section aria-label={`Artículos de ${category.name}`} class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+  <section aria-labelledby="titulo-listado" class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">
+    <h2 id="titulo-listado" class="sr-only">Artículos de {category.name}</h2>
     {
       page.data.length > 0 ? (
         <>
@@ -54,10 +55,10 @@ const title = page.currentPage > 1 ? `${category.name} (página ${page.currentPa
           title={`Pronto habrá contenido de ${category.name}`}
           description="Esta categoría aún no tiene publicaciones. Explora el resto del blog o prueba nuestras herramientas."
         >
-          <ButtonLink href="/blog" variant="secondary">
+          <ButtonLink href="/blog/" variant="secondary">
             Ir al blog
           </ButtonLink>
-          <ButtonLink href="/herramientas">Ver herramientas</ButtonLink>
+          <ButtonLink href="/herramientas/">Ver herramientas</ButtonLink>
         </EmptyState>
       )
     }

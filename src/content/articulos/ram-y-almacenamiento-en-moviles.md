@@ -98,7 +98,7 @@ Cuando el almacenamiento está casi lleno, el teléfono puede ir más lento, no 
 6. **Revisa la carpeta de descargas** y los documentos antiguos.
 7. **Graba vídeo en la resolución que necesites:** 4K a 60 fps ocupa varias veces más que 1080p.
 
-> Si quieres compartir o archivar fotos ocupando menos, puedes reducirlas con nuestro [Compresor de Imágenes](/herramientas/compresor-imagenes). Funciona en el navegador del móvil, convierte a WebP y elimina la ubicación GPS de los metadatos antes de compartirlas.
+> Si quieres compartir o archivar fotos ocupando menos, puedes reducirlas con nuestro [Compresor de Imágenes](/herramientas/compresor-imagenes/). Funciona en el navegador del móvil, convierte a WebP y elimina la ubicación GPS de los metadatos antes de compartirlas.
 
 ## Tarjetas microSD: ventajas y límites
 
@@ -125,4 +125,4 @@ Los iPhone no admiten tarjetas de memoria, por lo que elegir bien la capacidad a
 
 La **RAM** es la memoria de trabajo inmediata y el sistema la gestiona solo: tenerla llena es normal y cerrar apps no ayuda. El **almacenamiento** es donde se guardan tus apps y archivos, y sí conviene vigilarlo, manteniendo un margen libre y controlando fotos, vídeos y archivos de mensajería.
 
-Dedica hoy cinco minutos a revisar el almacenamiento de tu teléfono y a desactivar la descarga automática en tus apps de mensajería. Si estás pensando en cambiar de móvil, continúa con nuestra [guía de especificaciones de smartphones](/blog/especificaciones-de-smartphones) para entender el resto de la ficha técnica.
+Dedica hoy cinco minutos a revisar el almacenamiento de tu teléfono y a desactivar la descarga automática en tus apps de mensajería. Si estás pensando en cambiar de móvil, continúa con nuestra [guía de especificaciones de smartphones](/blog/especificaciones-de-smartphones/) para entender el resto de la ficha técnica.

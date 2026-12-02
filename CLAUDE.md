@@ -42,7 +42,7 @@ Antes de escribir código, crear componentes, modificar estilos o agregar conten
 2. **Islas de React estrictas:** Usa `.tsx` únicamente para herramientas interactivas, buscadores dinámicos, simuladores o playgrounds de código. Usa siempre directivas de hidratación adecuadas (`client:visible` o `client:idle`; evita `client:load` salvo que sea imprescindible en el primer pantallazo).
 3. **Separación de responsabilidades:**
    - `src/layouts/` — Plantillas base (`BaseLayout.astro`, `ArticleLayout.astro`, `ToolLayout.astro`).
-   - `src/components/` — Componentes UI reutilizables organizados por dominio (`ui/`, `layout/`, `editorial/`, `tools/`, `search/`).
+   - `src/components/` — Componentes UI reutilizables organizados por dominio (`ui/`, `layout/`, `editorial/`, `tools/`, `search/`, `seo/`).
    - `src/content/` — Archivos Markdown/MDX de las colecciones `articulos/` y `guias/`. Los esquemas Zod viven en `src/content.config.ts` (ubicación oficial desde Astro 5).
    - `src/tools/` — Lógica pura y componentes interactivos de las herramientas de CodeSplash.
    - `src/data/` — Catálogos estáticos, navegación, metadatos de herramientas y taxonomías.

@@ -72,7 +72,7 @@ export default function SiteSearch({ suggestions }: Props) {
 
   return (
     <div>
-      <form action="/buscar" method="get" role="search" onSubmit={(event) => event.preventDefault()}>
+      <form action="/buscar/" method="get" role="search" onSubmit={(event) => event.preventDefault()}>
         <label htmlFor={inputId} className="sr-only">
           Buscar artículos y herramientas
         </label>

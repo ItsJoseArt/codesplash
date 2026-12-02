@@ -6,27 +6,41 @@
 import '../styles/global.css';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
+import SeoHead, { type ArticleMeta, type SeoImage } from '../components/seo/SeoHead.astro';
+import Analytics from '../components/seo/Analytics.astro';
 import { site } from '../data/site';
+// Tipografías visibles en el primer pantallazo: se precargan para evitar saltos de diseño (CLS).
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import spaceGroteskLatin from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  /** Imagen para redes sociales; por defecto, la imagen Open Graph del sitio. */
+  image?: SeoImage;
   type?: 'website' | 'article';
   noindex?: boolean;
+  /** Metadatos article:* de Open Graph (solo en artículos). */
+  article?: ArticleMeta;
 }
+
+const defaultImage: SeoImage = {
+  src: '/images/og-default.png',
+  alt: `${site.name}: ${site.tagline}`,
+  width: 1200,
+  height: 630,
+};
 
 const {
   title,
   description = site.description,
-  image = '/images/og-default.png',
+  image = defaultImage,
   type = 'website',
   noindex = false,
+  article,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.tagline}`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -36,30 +50,16 @@ const imageUrl = new URL(image, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#060B14" />
+    <meta name="color-scheme" content="dark" />
 
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={spaceGroteskLatin} as="font" type="font/woff2" crossorigin />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:locale" content={site.locale} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={imageUrl} />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
+    <SeoHead title={fullTitle} description={description} image={image} type={type} noindex={noindex} article={article} />
+    <Analytics />
 
     <slot name="head" />
   </head>

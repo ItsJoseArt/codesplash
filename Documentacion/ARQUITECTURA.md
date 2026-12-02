@@ -1,7 +1,7 @@
 # CodeSplash --- Arquitectura Técnica del Sistema
 
 **Nombre del proyecto:** CodeSplash
-**Versión del documento:** 1.2
+**Versión del documento:** 1.3
 **Estado:** Implementada (Fase 5 completada)
 **Basado en:** `PROJECT.md` (v2.0), `REQUERIMIENTOS.md` (v1.0) y `GUIA_MAESTRA.md` (v2.0)
 
@@ -35,15 +35,15 @@ Esta arquitectura responde a dos necesidades críticas del proyecto:
 
 ## 3. Estructura de directorios (implementada)
 
-*(Estructura real del repositorio tras la Fase 5. Cualquier cambio estructural debe reflejarse aquí).*
+*(Estructura real del repositorio tras la Fase 8. Cualquier cambio estructural debe reflejarse aquí).*
 
 ```text
 CodeSplash/
 ├── Documentacion/                 # Documentación maestra y especificaciones aprobadas
+├── .env.example                   # Variables de entorno opcionales (URL, analítica, Search Console)
 ├── CLAUDE.md                      # Reglas de desarrollo para Claude Code
 ├── public/                        # Activos estáticos servidos tal cual
 │   ├── favicon.svg / favicon.ico
-│   ├── robots.txt
 │   └── images/
 │       └── og-default.png         # Imagen Open Graph por defecto (se genera con `pnpm run og:generate`)
 ├── scripts/
@@ -55,7 +55,8 @@ CodeSplash/
 │   │   ├── ui/                    # Primitivos: Icon, Badge, ButtonLink, PageHeader, EmptyState, MascotSlot
 │   │   ├── editorial/             # ArticleCard, ArticleGrid, CategoryNav, Pagination, TableOfContents, SeriesNav
 │   │   ├── tools/                 # ToolCard, PrivacyBadge y ToolMount (asocia cada slug con su isla)
-│   │   └── search/                # SiteSearch.tsx — isla React del buscador
+│   │   ├── search/                # SiteSearch.tsx — isla React del buscador
+│   │   └── seo/                   # SeoHead (metadatos), JsonLd (datos estructurados) y Analytics
 │   ├── content/                   # Archivos Markdown / MDX (la configuración vive en src/content.config.ts)
 │   │   ├── articulos/             # Artículos independientes (análisis, comparativas, consejos)
 │   │   └── guias/                 # Lecciones de rutas y cursos (usan series + seriesOrder)
@@ -63,16 +64,18 @@ CodeSplash/
 │   │   ├── site.ts                # Nombre, lema, descripción e idioma del sitio
 │   │   ├── navigation.ts          # Enlaces del Navbar y del Footer
 │   │   ├── categories.ts          # Las 4 categorías oficiales del blog
+│   │   ├── analytics.ts           # Analítica sin cookies configurada por variables de entorno
 │   │   └── tools.ts               # Registro maestro de herramientas y familias (RNF-07)
 │   ├── layouts/
-│   │   ├── BaseLayout.astro       # HTML global, SEO, Open Graph, canonical, enlace "Saltar al contenido"
-│   │   ├── ArticleLayout.astro    # Lectura editorial: TOC, serie, JSON-LD TechArticle, relacionados
+│   │   ├── BaseLayout.astro       # HTML global, SeoHead, analítica, precarga de fuentes, "Saltar al contenido"
+│   │   ├── ArticleLayout.astro    # Lectura editorial: autor, TOC, serie, JSON-LD TechArticle + migas, relacionados
 │   │   └── ToolLayout.astro       # Herramienta: aviso de privacidad, área de trabajo, guía de uso, JSON-LD
 │   ├── lib/                       # Utilidades puras de TypeScript
 │   │   ├── content.ts             # Consultas del blog (une articulos + guias, borradores, series, relacionados)
 │   │   ├── format.ts              # Fechas en español y tiempo de lectura
 │   │   ├── icons.ts               # Trazos SVG de la iconografía
-│   │   └── search.ts              # Normalización y puntuación del buscador (compartida por endpoint e isla)
+│   │   ├── search.ts              # Normalización y puntuación del buscador (compartida por endpoint e isla)
+│   │   └── structured-data.ts     # Constructores Schema.org (WebSite, Organization, TechArticle, WebApplication, BreadcrumbList)
 │   ├── pages/
 │   │   ├── index.astro            # Inicio híbrido (hero, herramientas, artículos, categorías)
 │   │   ├── blog/
@@ -85,6 +88,8 @@ CodeSplash/
 │   │   │   └── [slug].astro       # Monta cada herramienta del registro
 │   │   ├── buscar.astro           # Buscador unificado (isla SiteSearch)
 │   │   ├── search-index.json.ts   # Índice estático del buscador generado en compilación
+│   │   ├── rss.xml.ts             # Feed RSS del blog
+│   │   ├── robots.txt.ts          # robots.txt con la URL real (bloquea los deploy previews)
 │   │   ├── sobre-nosotros.astro
 │   │   ├── contacto.astro         # Formulario Netlify Forms (con honeypot)
 │   │   ├── contacto/gracias.astro # Confirmación de envío (noindex)
@@ -97,7 +102,7 @@ CodeSplash/
 │       ├── generador-contrasenas/ # generator.ts + PasswordGenerator.tsx (disponible)
 │       ├── formateador-json/      # json-tools.ts + JsonFormatter.tsx (disponible)
 │       └── compresor-imagenes/    # image-tools.ts + image-processing.ts + ImageCompressor.tsx (disponible)
-├── astro.config.mjs               # Integraciones (React, MDX, sitemap) y Tailwind vía @tailwindcss/vite
+├── astro.config.mjs               # URL del sitio, barra final, integraciones, variables (astro:env) y Tailwind
 ├── tsconfig.json                  # Extiende astro/tsconfigs/strict
 └── package.json
 ```
@@ -122,10 +127,10 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 
 ---
 
-## 4. Decisiones técnicas implementadas (Fase 5)
+## 4. Decisiones técnicas implementadas (Fases 5 a 8)
 
 ### 4.1 Contenido editorial
-- **Dos colecciones, un solo blog:** `articulos` y `guias` comparten el mismo esquema y se publican juntas en `/blog/<slug>`. `src/lib/content.ts` las une y las ordena por fecha.
+- **Dos colecciones, un solo blog:** `articulos` y `guias` comparten el mismo esquema y se publican juntas en `/blog/<slug>/`. `src/lib/content.ts` las une y las ordena por fecha.
 - **Slug = nombre del archivo** (sin carpetas). Debe ser único entre ambas colecciones y no puede coincidir con una categoría (`programacion`, `informatica`, `software`, `moviles`). Si ocurre, la compilación falla con un mensaje claro.
 - **Borradores:** con `draft: true` el artículo se ve en `pnpm run dev` (con la etiqueta "Borrador") y nunca se publica en producción.
 - **Validaciones del esquema:** `heroImageAlt` es obligatorio si hay `heroImage`; `series` y `seriesOrder` van juntos; `updatedDate` no puede ser anterior a `pubDate`.
@@ -151,18 +156,25 @@ Los tokens de `DISEÑO_SISTEMA.md` se exponen como clases de Tailwind:
 ### 4.3 Buscador
 - `search-index.json` se genera en compilación con las herramientas y los artículos publicados.
 - La isla `SiteSearch` (React, `client:load` porque es el propósito único de la página y está en el primer pantallazo) descarga el índice una vez y filtra en memoria, sin tildes ni distinción de mayúsculas. La consulta se sincroniza con `?q=`.
-- Sin JavaScript, el formulario sigue funcionando como `GET /buscar?q=...`.
+- Sin JavaScript, el formulario sigue funcionando como `GET /buscar/?q=...`.
 - **Atajo `Ctrl/⌘ + K`:** script en línea de pocas líneas en el Navbar. Es la única excepción al "cero JS" fuera de las islas.
 
-### 4.4 Rendimiento y SEO
-- Todas las páginas son HTML estático sin JavaScript, salvo `/buscar` y las herramientas disponibles (cada una carga solo su propia isla).
-- `BaseLayout` emite `<title>`, `description`, `canonical`, Open Graph y Twitter Card, y acepta `noindex`.
-- El sitemap excluye las páginas `noindex` (configurado en `astro.config.mjs`).
-- Resaltado de código con Shiki (tema `github-dark-dimmed`) en tiempo de compilación.
+### 4.4 Rendimiento y SEO (Fase 8)
+- Todas las páginas son HTML estático sin JavaScript, salvo `/buscar/` y las herramientas disponibles (cada una carga solo su propia isla).
+- **URL del sitio configurable:** `astro.config.mjs` usa `SITE_URL` si existe; si no, la URL que Netlify da en producción (`URL`: dominio propio o `*.netlify.app`) o en los deploy previews (`DEPLOY_PRIME_URL`). Así las canonicals, el sitemap, el RSS y Open Graph siempre apuntan al dominio real.
+- **Barra final obligatoria** (`trailingSlash: 'always'`): todas las URL internas terminan en `/`, igual que el sitemap y las canonicals, para evitar redirecciones 301 en Netlify. Los enlaces nuevos deben seguir esta regla (`/blog/`, `/herramientas/<slug>/`); `getPostUrl` y `getToolUrl` ya la aplican.
+- **`SeoHead.astro`** emite título, descripción, canonical, `robots` (con `max-image-preview:large` en páginas indexables), autor, Open Graph (con dimensiones y `alt` de la imagen), metadatos `article:*` en artículos, Twitter Card, enlace al RSS y la verificación de Google Search Console (`PUBLIC_GOOGLE_SITE_VERIFICATION`).
+- **Datos estructurados** (`src/lib/structured-data.ts` + `JsonLd.astro`, que escapa `<`): `WebSite` con `SearchAction` y `Organization` en la portada; `TechArticle` con autor (`Person`) y `BreadcrumbList` en artículos; `WebApplication` y `BreadcrumbList` en herramientas disponibles.
+- **robots.txt y RSS** se generan en compilación (`robots.txt.ts`, `rss.xml.ts`). En los deploy previews y branch deploys de Netlify, `robots.txt` bloquea la indexación.
+- **Analítica sin cookies** (`src/data/analytics.ts` + `Analytics.astro`): se activa solo con `PUBLIC_ANALYTICS_PROVIDER` y `PUBLIC_ANALYTICS_ID` (Cloudflare Web Analytics, Plausible, Umami o GoatCounter) y solo en compilaciones de producción. La sección de analítica de `/privacidad/` cambia sola según esta configuración. Variables documentadas en `.env.example`.
+- **Tipografías:** Inter y Space Grotesk (subconjunto latino) se precargan en `BaseLayout` para evitar saltos de diseño (CLS).
+- **Accesibilidad de color:** `--text-muted` es `#8190A5` (contraste AA sobre todas las superficies) y los bloques de código usan `--bg-surface` como fondo en lugar del gris del tema Shiki `github-dark-dimmed`.
+- **Auditoría Lighthouse (Fase 8):** 100 en rendimiento, accesibilidad, buenas prácticas y SEO, en móvil y escritorio, en las 13 páginas auditadas (inicio, blog, categoría, artículos, herramientas, buscador y páginas institucionales).
 
 ### 4.5 Verificación
 - `pnpm run build`: compilación de producción.
 - `pnpm run check`: verificación de tipos de Astro y TypeScript (`@astrojs/check`). Requiere TypeScript 6, porque `astro check` todavía no es compatible con TypeScript 7.
+- **Pruebas de navegador (Fase 8):** las tres herramientas se probaron en Chrome headless con 46 comprobaciones automatizadas: generación, longitud y conjuntos de caracteres; formateo, minificado, errores con línea y columna y carga de archivos; orientación EXIF, eliminación de EXIF/GPS, conversión a WebP/JPG, calidad, redimensionado, fondo blanco en JPG y rechazo de HEIC y de archivos no válidos; portapapeles, sin desbordamiento a 360 px y consola sin errores. También el buscador (`?q=` y `Ctrl/⌘ + K`).
 
 ---
 
