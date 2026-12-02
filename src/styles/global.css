@@ -246,6 +246,18 @@
     color: var(--brand-primary);
   }
 
+  /* Listas de comprobación de Markdown (- [ ] tarea): casilla en lugar de viñeta */
+  & ul.contains-task-list {
+    list-style: none;
+    padding-left: 0.2em;
+  }
+
+  & .task-list-item input[type='checkbox'] {
+    margin-right: 0.6em;
+    vertical-align: -0.1em;
+    accent-color: var(--brand-primary);
+  }
+
   & blockquote {
     border-left: 3px solid var(--brand-primary);
     background: var(--brand-primary-muted);

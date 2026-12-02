@@ -29,7 +29,7 @@ El desarrollo se divide en **tres grandes horizontes**:
 | **Fase 4** | Preparación del entorno de desarrollo | Crítica | Fases 1, 2 y 3 | Completada |
 | **Fase 5** | Implementación de la estructura base (Blog + Core) | Crítica | Fase 4 | Completada |
 | **Fase 6** | Implementación de las 3 Herramientas del MVP | Crítica | Fase 5 | **En revisión** (3 de 3 implementadas, pendiente de prueba en navegador) |
-| **Fase 7** | Redacción y carga de los 15 artículos iniciales | Alta | Fases 2 y 5 | Pendiente |
+| **Fase 7** | Redacción y carga de los 15 artículos iniciales | Alta | Fases 2 y 5 | **En revisión** (15 de 15 redactados, pendiente de revisión editorial e imágenes de portada) |
 | **Fase 8** | SEO técnico, analítica y rendimiento | Alta | Fases 6 y 7 | Pendiente |
 | **Fase 9** | Pruebas y control de calidad (QA) | Crítica | Fase 8 | Pendiente |
 | **Fase 10** | Publicación en Netlify y Search Console | Crítica | Fase 9 | Pendiente |
@@ -102,6 +102,7 @@ El desarrollo se divide en **tres grandes horizontes**:
   1. Redactar los 15 artículos definidos en la Fase 2 siguiendo el estándar editorial.
   2. Verificar precisión técnica, bloques de código, enlaces internos (conectando artículos con las herramientas cuando sea útil) e imágenes optimizadas.
 - **Criterio de salida:** Los 15 artículos publicados en `src/content/articulos/` y `src/content/guias/` sin errores de esquema Zod ni enlaces rotos.
+- **Estado:** Las 2 rutas (*Ruta Hardware Desde Cero* y *Aprende a Programar*, 4 lecciones cada una) viven en `src/content/guias/` con `series` y `seriesOrder`; los 7 artículos independientes, en `src/content/articulos/`. Los ejemplos de código de Python y JavaScript se ejecutaron para verificarlos, los enlaces internos se comprobaron y las descripciones tienen como máximo 160 caracteres. Pendiente: revisión editorial del propietario e imágenes de portada (`heroImage`, WebP de 200 KB como máximo).
 
 ### Fase 8 --- SEO técnico, analítica y rendimiento
 - **Hitos:**
